@@ -1,0 +1,2966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MKTG 1010 — Complete Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+<style>
+  :root {
+    --red: #C8102E;
+    --dark: #0D0D0D;
+    --bg: #F5F0E8;
+    --card: #FFFFFF;
+    --muted: #6B6560;
+    --accent: #1A3A5C;
+    --gold: #E8B84B;
+    --green: #2D6A4F;
+    --light-red: #FEF0F0;
+    --light-blue: #EFF4FA;
+    --light-gold: #FDF7E9;
+    --light-green: #EAF4EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 3px solid var(--red);
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--red);
+    white-space: nowrap;
+    padding: 14px 20px 14px 0;
+    border-right: 1px solid #333;
+    margin-right: 8px;
+    letter-spacing: 1px;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: #AAA;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-btn:hover, .nav-btn.active { color: #FFF; }
+  .nav-btn.active { border-bottom: 2px solid var(--red); }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: 'MKTG';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 280px;
+    color: rgba(200,16,46,0.06);
+    position: absolute;
+    right: -20px;
+    top: -30px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 88px);
+    color: #FFF;
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #CCC;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+  .hero-pill strong { color: var(--gold); }
+
+  /* MAIN LAYOUT */
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* SECTION */
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #E8E0D4;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--red);
+    line-height: 1;
+    opacity: 0.3;
+    flex-shrink: 0;
+  }
+  .section-title-block h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 1px;
+    color: var(--dark);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .section-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    border: 1px solid #E8E0D4;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    color: var(--accent);
+  }
+  .card p { font-size: 15px; line-height: 1.7; color: #333; margin-bottom: 12px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .callout-red { background: var(--light-red); border-left: 4px solid var(--red); }
+  .callout-blue { background: var(--light-blue); border-left: 4px solid var(--accent); }
+  .callout-gold { background: var(--light-gold); border-left: 4px solid var(--gold); }
+  .callout-green { background: var(--light-green); border-left: 4px solid var(--green); }
+  .callout strong { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; opacity: 0.7; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--card);
+    border: 1px solid #E8E0D4;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .mini-card h4 {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .mini-card p { font-size: 13px; line-height: 1.6; color: #555; }
+
+  /* DIAGRAM: 5C CIRCLES */
+  .diagram-5c {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0;
+  }
+  .circles-container {
+    position: relative;
+    width: 340px;
+    height: 340px;
+  }
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    border: 2px solid;
+  }
+  .c-context { width: 340px; height: 340px; top: 0; left: 0; border-color: #C8102E; color: #C8102E; background: rgba(200,16,46,0.04); }
+  .c-collab { width: 240px; height: 240px; top: 50px; left: 50px; border-color: #1A3A5C; color: #1A3A5C; background: rgba(26,58,92,0.05); }
+  .c-customers { width: 140px; height: 140px; top: 100px; left: 100px; border-color: #2D6A4F; color: #2D6A4F; background: rgba(45,106,79,0.1); font-size: 11px; }
+  .c-label-context { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; }
+  .c-label-collab { position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%); font-size: 11px; }
+  .side-labels {
+    margin-left: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+  .side-label-item { font-size: 13px; }
+  .side-label-item span { font-weight: 700; }
+
+  /* DIAGRAM: FUNNEL */
+  .funnel {
+    margin: 20px auto;
+    width: 100%;
+    max-width: 500px;
+  }
+  .funnel-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .funnel-bar {
+    height: 44px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+    color: white;
+    transition: all 0.3s;
+  }
+  .funnel-note { font-size: 12px; color: #888; white-space: nowrap; }
+
+  /* DIAGRAM: JOURNEY CIRCLE */
+  .journey-diagram {
+    background: var(--dark);
+    border-radius: 14px;
+    padding: 32px;
+    margin: 20px 0;
+    color: white;
+  }
+  .journey-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .journey-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .journey-node {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .journey-node h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 6px; }
+  .journey-node p { font-size: 12px; color: #CCC; line-height: 1.5; }
+  .journey-center {
+    background: var(--red);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .journey-arrow { color: var(--gold); font-size: 24px; text-align: center; }
+
+  /* SYSTEM 1/2 TABLE */
+  .sys-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  .sys-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .sys-table th:nth-child(1) { background: #F5F0E8; color: #666; }
+  .sys-table th:nth-child(2) { background: var(--accent); color: white; }
+  .sys-table th:nth-child(3) { background: var(--red); color: white; }
+  .sys-table td { padding: 11px 16px; border-bottom: 1px solid #EEE; }
+  .sys-table td:nth-child(1) { font-weight: 600; background: #FAFAFA; color: #666; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sys-table td:nth-child(2) { background: var(--light-blue); }
+  .sys-table td:nth-child(3) { background: var(--light-red); }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: var(--dark);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: 'DM Mono', monospace;
+    color: #FFF;
+  }
+  .formula-box .formula-name {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .formula-box .formula-eq {
+    font-size: 18px;
+    color: #FFF;
+    margin-bottom: 12px;
+  }
+  .formula-box .formula-vars {
+    font-size: 12px;
+    color: #AAA;
+    line-height: 1.8;
+  }
+  .formula-box .formula-vars span { color: var(--gold); }
+
+  /* PLC STAGES */
+  .plc-stages {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 0;
+    margin: 20px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #E8E0D4;
+  }
+  .plc-stage { padding: 20px 16px; }
+  .plc-stage h4 {
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .plc-stage ul { list-style: none; }
+  .plc-stage ul li { font-size: 12px; line-height: 1.6; color: #555; padding-left: 12px; position: relative; }
+  .plc-stage ul li::before { content: '→'; position: absolute; left: 0; color: #AAA; }
+  .plc-intro { background: #EFF4FA; }
+  .plc-intro h4 { color: var(--accent); }
+  .plc-growth { background: #EAF4EE; }
+  .plc-growth h4 { color: var(--green); }
+  .plc-maturity { background: #FDF7E9; }
+  .plc-maturity h4 { color: #B8860B; }
+  .plc-decline { background: #FEF0F0; }
+  .plc-decline h4 { color: var(--red); }
+  @media (max-width: 700px) { .plc-stages { grid-template-columns: 1fr 1fr; } }
+
+  /* BASS DIAGRAM */
+  .bass-visual {
+    background: var(--card);
+    border: 1px solid #E8E0D4;
+    border-radius: 10px;
+    padding: 24px;
+    margin: 16px 0;
+  }
+  .bass-curve {
+    position: relative;
+    height: 140px;
+    margin: 16px 0 8px;
+  }
+  .bass-svg { width: 100%; height: 140px; }
+
+  /* TARGETING MATRIX */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr;
+    grid-template-rows: 40px 1fr 1fr;
+    gap: 4px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .matrix-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888;
+  }
+  .matrix-cell {
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .matrix-perfect { background: #2D6A4F; color: white; }
+  .matrix-consider { background: #E8B84B; color: var(--dark); }
+  .matrix-risky { background: #FF8C42; color: white; }
+  .matrix-avoid { background: #EEE; color: #999; }
+  .matrix-axis-label {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px;
+  }
+
+  /* DIGNITY DIAGRAM */
+  .dignity-diagram {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .dignity-pillar {
+    flex: 1;
+    min-width: 140px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .dignity-pillar:nth-child(1) { background: var(--light-blue); border-radius: 10px 0 0 10px; }
+  .dignity-pillar:nth-child(2) { background: var(--light-gold); }
+  .dignity-pillar:nth-child(3) { background: var(--light-green); border-radius: 0 10px 10px 0; }
+  .dignity-icon { font-size: 32px; margin-bottom: 10px; }
+  .dignity-pillar h4 { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .dignity-pillar p { font-size: 12px; color: #555; line-height: 1.5; }
+  .dignity-pillar .example { font-size: 11px; font-style: italic; color: #888; margin-top: 8px; }
+
+  /* SEGMENTATION TABLE */
+  .seg-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+  .seg-table th { background: var(--accent); color: white; padding: 10px 14px; text-align: left; font-size: 12px; letter-spacing: 0.5px; }
+  .seg-table td { padding: 10px 14px; border-bottom: 1px solid #EEE; }
+  .seg-table tr:nth-child(even) td { background: #FAFAFA; }
+  .seg-table .tag {
+    display: inline-block;
+    background: var(--light-blue);
+    color: var(--accent);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .tag-red { background: var(--light-red) !important; color: var(--red) !important; }
+  .tag-green { background: var(--light-green) !important; color: var(--green) !important; }
+
+  /* QUIZ TEASER */
+  .exam-tip {
+    background: var(--dark);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .exam-tip-icon { font-size: 28px; flex-shrink: 0; }
+  .exam-tip h4 { font-weight: 700; font-size: 14px; color: var(--gold); margin-bottom: 6px; }
+  .exam-tip p { font-size: 13px; color: #CCC; line-height: 1.6; }
+
+  /* ETHICAL QUAD */
+  .ethical-quad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin: 16px 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .eq-label-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .eq-header { text-align: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 8px; color: #888; }
+  .eq-cell { padding: 20px 16px; font-size: 13px; line-height: 1.5; }
+  .eq-bad-bad { background: #C8102E; color: white; }
+  .eq-bad-good { background: #FF8C42; color: white; }
+  .eq-good-bad { background: #FDF7E9; color: #333; border: 1px solid #E8E0D4; }
+  .eq-good-good { background: #EAF4EE; color: #333; border: 1px solid #E8E0D4; }
+  .eq-cell h4 { font-weight: 700; margin-bottom: 4px; }
+  .eq-cell .ex { font-size: 11px; opacity: 0.8; font-style: italic; }
+
+  /* CANNIBALIZATION */
+  .becr-example {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px;
+    margin: 16px 0;
+  }
+  .becr-example h4 { font-weight: 700; color: var(--accent); margin-bottom: 16px; font-size: 15px; }
+  .calc-line { font-family: 'DM Mono', monospace; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed #EEE; }
+  .calc-line:last-child { border-bottom: none; font-weight: 700; font-size: 15px; color: var(--green); }
+
+  /* ORIENTATION TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin: 16px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--red));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -26px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--red);
+  }
+  .timeline-item h4 { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .timeline-item p { font-size: 13px; color: #555; line-height: 1.6; }
+
+  /* SCROLL TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--red);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 200;
+  }
+
+  tag { display: inline-block; background: var(--light-red); color: var(--red); font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  tag.b { background: var(--light-blue); color: var(--accent); }
+  tag.g { background: var(--light-green); color: var(--green); }
+  tag.y { background: var(--light-gold); color: #8B6914; }
+</style>
+
+
+
+<style>
+  :root {
+    --red: #C8102E;
+    --dark: #0D0D0D;
+    --bg: #F5F0E8;
+    --card: #FFFFFF;
+    --muted: #6B6560;
+    --accent: #1A3A5C;
+    --gold: #E8B84B;
+    --green: #2D6A4F;
+    --light-red: #FEF0F0;
+    --light-blue: #EFF4FA;
+    --light-gold: #FDF7E9;
+    --light-green: #EAF4EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--dark);
+    display: flex; align-items: center;
+    padding: 0 24px;
+    overflow-x: auto; scrollbar-width: none;
+    border-bottom: 3px solid var(--red);
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; color: var(--red);
+    white-space: nowrap;
+    padding: 14px 20px 14px 0;
+    border-right: 1px solid #333;
+    margin-right: 8px; letter-spacing: 1px;
+  }
+  .nav-btn {
+    background: none; border: none;
+    color: #AAA; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 14px 16px; cursor: pointer;
+    white-space: nowrap; transition: color .2s;
+  }
+  .nav-btn:hover, .nav-btn.active { color: #FFF; }
+  .nav-btn.active { border-bottom: 2px solid var(--red); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    padding: 48px 40px 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: 'QUIZ';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 260px; color: rgba(200,16,46,0.06);
+    position: absolute; right: -10px; top: -20px;
+    line-height: 1; pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 3px;
+    color: var(--red); text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 7vw, 80px);
+    color: #FFF; line-height: .95;
+    letter-spacing: 2px; margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero-pills { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-pill {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    color: #CCC; font-size: 13px;
+    padding: 5px 14px; border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+  .hero-pill strong { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+  .section { display: none; animation: fadeIn .3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .section-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 32px; padding-bottom: 20px;
+    border-bottom: 2px solid #E8E0D4;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px; color: var(--red);
+    line-height: 1; opacity: .3; flex-shrink: 0;
+  }
+  .section-title-block h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 1px;
+    line-height: 1; margin-bottom: 4px;
+  }
+  .section-subtitle { font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* ── MODE PICKER ── */
+  .mode-picker {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-bottom: 32px;
+  }
+  .mode-card {
+    background: var(--card);
+    border: 2px solid #E8E0D4;
+    border-radius: 14px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: all .2s;
+    text-align: center;
+  }
+  .mode-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .mode-card.selected { border-color: var(--red); background: var(--light-red); }
+  .mode-card .icon { font-size: 40px; margin-bottom: 12px; }
+  .mode-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .mode-card p { font-size: 13px; color: #666; line-height: 1.5; }
+
+  /* ── CATEGORY FILTER ── */
+  .filter-bar {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .filter-btn {
+    background: var(--card);
+    border: 1px solid #E8E0D4;
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all .15s;
+    font-family: 'DM Sans', sans-serif;
+    color: #555;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--dark); color: white; border-color: var(--dark); }
+
+  /* ── FLASHCARD ── */
+  .flashcard-arena {
+    perspective: 1200px;
+    margin-bottom: 24px;
+  }
+  .flashcard-wrapper {
+    position: relative;
+    width: 100%; height: 280px;
+    cursor: pointer;
+  }
+  .flashcard-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform .6s cubic-bezier(.4,0,.2,1);
+    transform-style: preserve-3d;
+  }
+  .flashcard-inner.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 36px 40px; text-align: center;
+  }
+  .flashcard-front {
+    background: var(--dark);
+    border: 2px solid #333;
+  }
+  .flashcard-back {
+    background: var(--accent);
+    transform: rotateY(180deg);
+  }
+  .flashcard-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: .6;
+  }
+  .flashcard-front .flashcard-tag { color: var(--gold); }
+  .flashcard-back .flashcard-tag { color: rgba(255,255,255,.7); }
+  .flashcard-question {
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 600; line-height: 1.4;
+    color: white;
+  }
+  .flashcard-answer {
+    font-size: clamp(14px, 2.5vw, 18px);
+    line-height: 1.5;
+    color: white;
+  }
+  .flashcard-hint {
+    margin-top: 12px;
+    font-size: 12px; color: rgba(255,255,255,.5);
+  }
+  .tap-hint {
+    text-align: center;
+    font-size: 12px; color: #AAA;
+    margin-bottom: 20px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* flashcard controls */
+  .fc-controls {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 12px;
+    margin-top: 20px;
+  }
+  .fc-btn {
+    background: var(--card);
+    border: 1px solid #E8E0D4;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all .15s;
+    color: var(--dark);
+  }
+  .fc-btn:hover { background: var(--dark); color: white; border-color: var(--dark); }
+  .fc-btn:disabled { opacity: .35; cursor: not-allowed; }
+  .fc-btn.know { background: var(--green); color: white; border-color: var(--green); }
+  .fc-btn.know:hover { background: #1e4d36; }
+  .fc-btn.dontknow { background: var(--red); color: white; border-color: var(--red); }
+  .fc-btn.dontknow:hover { background: #9b0d22; }
+  .fc-counter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; color: var(--dark);
+    white-space: nowrap;
+  }
+  .fc-counter span { color: var(--red); }
+
+  /* progress bar */
+  .progress-bar-wrap {
+    background: #E8E0D4; border-radius: 99px;
+    height: 6px; margin-bottom: 24px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--red));
+    transition: width .4s ease;
+  }
+
+  /* fc score */
+  .fc-score-row {
+    display: flex; gap: 12px; margin-bottom: 20px;
+  }
+  .fc-score-pill {
+    flex: 1; border-radius: 10px;
+    padding: 12px; text-align: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .fc-score-pill.known { background: var(--light-green); color: var(--green); }
+  .fc-score-pill.unknown { background: var(--light-red); color: var(--red); }
+  .fc-score-pill .big { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 32px; line-height: 1; }
+
+  /* ── PRACTICE EXAM ── */
+  .exam-header-bar {
+    background: var(--dark);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+  }
+  .exam-header-bar h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; color: white; letter-spacing: 1px;
+  }
+  .exam-timer {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px; color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .exam-progress-text {
+    font-size: 13px; color: #AAA;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid #E8E0D4;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.04);
+  }
+  .question-meta {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .question-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .question-tag {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .tag-ethics { background: var(--light-red); color: var(--red); }
+  .tag-framework { background: var(--light-blue); color: var(--accent); }
+  .tag-stp { background: var(--light-gold); color: #8B6914; }
+  .tag-journey { background: #F0EBF8; color: #6B3FA0; }
+  .tag-clv { background: var(--light-green); color: var(--green); }
+  .tag-plc { background: #FFF0E6; color: #C05A00; }
+  .tag-math { background: #E8F4FF; color: #0066CC; }
+  .tag-cases { background: #F0F0F0; color: #444; }
+
+  .question-text {
+    font-size: 16px; line-height: 1.6;
+    font-weight: 500; margin-bottom: 20px;
+    color: var(--dark);
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    background: #FAFAFA;
+    border: 1.5px solid #E8E0D4;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; text-align: left;
+    cursor: pointer; transition: all .15s;
+    display: flex; align-items: flex-start; gap: 12px;
+    color: var(--dark); line-height: 1.4;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--light-blue); }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.selected { border-color: var(--accent); background: var(--light-blue); }
+  .option-btn.correct { border-color: var(--green); background: var(--light-green); color: var(--green); font-weight: 600; }
+  .option-btn.wrong { border-color: var(--red); background: var(--light-red); color: var(--red); }
+  .option-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; font-weight: 700;
+    background: #E8E0D4;
+    border-radius: 6px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+    transition: all .15s;
+  }
+  .option-btn.correct .option-letter { background: var(--green); color: white; }
+  .option-btn.wrong .option-letter { background: var(--red); color: white; }
+  .option-btn.selected .option-letter { background: var(--accent); color: white; }
+
+  .explanation {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    font-size: 13px; line-height: 1.6;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .explanation.right { background: var(--light-green); border-left: 3px solid var(--green); color: #1e4d36; }
+  .explanation.wrong { background: var(--light-red); border-left: 3px solid var(--red); color: #7a0818; }
+  .explanation strong { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; opacity: .7; }
+
+  /* exam bottom bar */
+  .exam-bottom {
+    position: sticky; bottom: 0;
+    background: rgba(245,240,232,.95);
+    backdrop-filter: blur(8px);
+    padding: 16px 0;
+    border-top: 1px solid #E8E0D4;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 16px;
+  }
+  .submit-btn {
+    background: var(--red);
+    color: white; border: none;
+    border-radius: 10px;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: background .15s;
+    letter-spacing: .5px;
+  }
+  .submit-btn:hover { background: #9b0d22; }
+  .submit-btn:disabled { background: #CCC; cursor: not-allowed; }
+  .answered-count { font-size: 13px; color: #888; font-family: 'DM Mono', monospace; }
+
+  /* ── RESULTS ── */
+  .results-screen { display: none; }
+  .results-screen.show { display: block; animation: fadeIn .4s ease; }
+  .results-hero {
+    background: var(--dark);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .results-grade {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px; line-height: 1;
+    color: var(--gold);
+  }
+  .results-label {
+    font-size: 16px; color: #AAA;
+    margin-bottom: 8px;
+  }
+  .results-score-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px; color: white;
+    margin-bottom: 20px;
+  }
+  .results-breakdown {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 12px; margin-bottom: 28px;
+  }
+  .rb-card {
+    background: var(--card);
+    border: 1px solid #E8E0D4;
+    border-radius: 12px;
+    padding: 20px; text-align: center;
+  }
+  .rb-card .big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; line-height: 1; margin-bottom: 4px;
+  }
+  .rb-card p { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .rb-card.correct .big { color: var(--green); }
+  .rb-card.wrong .big { color: var(--red); }
+  .rb-card.total .big { color: var(--accent); }
+
+  .retake-btn {
+    background: var(--dark); color: white;
+    border: none; border-radius: 10px;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: background .15s;
+    margin-right: 12px;
+  }
+  .retake-btn:hover { background: #333; }
+  .review-btn {
+    background: var(--red); color: white;
+    border: none; border-radius: 10px;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: background .15s;
+  }
+  .review-btn:hover { background: #9b0d22; }
+
+  /* ── COMPLETE SCREEN ── */
+  .complete-card {
+    background: var(--dark);
+    border-radius: 16px; padding: 60px 40px;
+    text-align: center;
+  }
+  .complete-card .emoji { font-size: 64px; margin-bottom: 20px; }
+  .complete-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; color: var(--gold);
+    letter-spacing: 2px; margin-bottom: 12px;
+  }
+  .complete-card p { font-size: 16px; color: #CCC; margin-bottom: 28px; line-height: 1.6; }
+  .restart-btn {
+    background: var(--red); color: white;
+    border: none; border-radius: 10px;
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    .mode-picker { grid-template-columns: 1fr; }
+    .results-breakdown { grid-template-columns: 1fr 1fr; }
+    .question-card { padding: 20px; }
+    .flashcard-face { padding: 24px; }
+  }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MKTG 1010</div>
+  <button class="nav-btn active" onclick="show('ethics')">1. Ethics</button>
+  <button class="nav-btn" onclick="show('framework')">2. Marketing</button>
+  <button class="nav-btn" onclick="show('stp')">3. STP</button>
+  <button class="nav-btn" onclick="show('journey')">4. Journey</button>
+  <button class="nav-btn" onclick="show('clv')">5. CLV</button>
+  <button class="nav-btn" onclick="show('plc')">6. PLC & Bass</button>
+  <button class="nav-btn" onclick="show('math')">7. Math</button>
+  <button class="nav-btn" onclick="show('cases')">8. Cases</button>
+  <button class="nav-btn" onclick="show('flashcards')" style="color: var(--gold);">🃏 Flashcards</button>
+  <button class="nav-btn" onclick="show('exam')" style="color: #88CCFF;">📝 Practice Exam</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Wharton · Marketing 1010 · Spring 2026</div>
+  <h1>Complete<br><span>Study Hub</span></h1>
+  <div class="hero-meta">
+    <div class="hero-pill"><strong>8</strong> topic guides</div>
+    <div class="hero-pill"><strong>50</strong> flashcards</div>
+    <div class="hero-pill"><strong>30</strong> practice questions</div>
+    <div class="hero-pill"><strong>53</strong> question exam</div>
+    <div class="hero-pill">Closed book · 90 min</div>
+  </div>
+</div>
+
+<main>
+
+<div id="ethics" class="section active">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <h2>Context & Marketplace Dignity</h2>
+      <div class="section-subtitle">PESTLE · Three big questions · Three pillars · Business case for ethics</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Why does Context matter first?</div>
+    <p>Before any marketing decision, you zoom out and scan the environment. You can build the most brilliant product strategy in a vacuum, but if you ignore what's happening in the world around you, you'll miss things that can kill your brand — regulations, recessions, shifting social values, new tech. That external scan is called <strong>PESTLE</strong>.</p>
+    <div class="callout callout-blue">
+      <strong>PESTLE — The Context "C" in your 5 C's</strong>
+      <b>P</b>olitical — new laws, trade policies, elections, regulations<br>
+      <b>E</b>conomic — recession, interest rates, consumer spending power<br>
+      <b>S</b>ocial — cultural trends, demographics, changing values<br>
+      <b>T</b>echnological — new platforms, AI, disruption<br>
+      <b>L</b>egal — existing laws, litigation risk, IP<br>
+      <b>E</b>nvironmental — climate concerns, sustainability expectations
+    </div>
+    <p><em>Real example: A company launching a sugary kids' drink in 2026 has to think about S (parents increasingly health-conscious), L (potential sugar taxes), P (regulatory pressure on advertising to minors). PESTLE forces you to be honest about what you're walking into.</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Ethical vs. Legal — NOT the same thing</div>
+    <p>This is a classic exam trap. Something being <em>legal</em> does NOT make it <em>ethical</em>. And something being <em>illegal</em> doesn't always mean it's unethical. The law is a floor, not a ceiling.</p>
+
+    <div style="margin: 16px 0;">
+      <div class="eq-label-row">
+        <div class="eq-header">ILLEGAL ✗</div>
+        <div class="eq-header">LEGAL ✓</div>
+      </div>
+      <div class="ethical-quad">
+        <div class="eq-cell eq-bad-bad">
+          <h4>❌ Illegal + Unethical</h4>
+          <div class="ex">Fraud, price fixing, deceptive advertising that's outright false</div>
+        </div>
+        <div class="eq-cell eq-bad-good">
+          <h4>⚠️ Legal + Unethical</h4>
+          <div class="ex">Puffery ("best burger ever"), targeting vulnerable people with addictive products, subliminal ads, dark patterns in apps</div>
+        </div>
+        <div class="eq-cell eq-good-bad">
+          <h4>🤔 Illegal + Ethical (?)</h4>
+          <div class="ex">Rare — unregulated products that genuinely help people but aren't approved yet</div>
+        </div>
+        <div class="eq-cell eq-good-good">
+          <h4>✅ Legal + Ethical</h4>
+          <div class="ex">Most ads! Honest marketing, clear pricing, respectful targeting</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout callout-gold">
+      <strong>Key insight</strong>
+      The "Legal + Unethical" box is where most exam questions live. A company can do something perfectly legal and still be predatory — and that's where your three big questions come in.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The 3 Big Questions for Ethical Decision-Making</div>
+    <p>When you're evaluating whether a marketing strategy is ethical, ask these three:</p>
+
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4 style="color: var(--red);">❓ Is it predatory?</h4>
+        <p>Are you exploiting vulnerabilities — financial desperation, addiction, age, lack of knowledge? Predatory = you're profiting specifically <em>because</em> the customer is in a weak position.</p>
+        <p style="font-size:12px;color:#888;margin-top:8px;"><em>Example: Payday loans targeting low-income people. Technically legal. Deeply predatory.</em></p>
+      </div>
+      <div class="mini-card">
+        <h4 style="color: var(--accent);">❓ Who has the burden of care?</h4>
+        <p>Does the company have special responsibility here? The more <em>information asymmetry</em> (you know more than the customer), the more the burden falls on you.</p>
+        <p style="font-size:12px;color:#888;margin-top:8px;"><em>Example: Pharma companies know way more about drug risks than patients. High burden of care.</em></p>
+      </div>
+      <div class="mini-card">
+        <h4 style="color: var(--green);">❓ What are the broader implications?</h4>
+        <p>Beyond your customer and company — what happens to society? Third-party harms? Environmental impact? Cultural effects?</p>
+        <p style="font-size:12px;color:#888;margin-top:8px;"><em>Example: Facebook's algorithm optimizing for engagement at the cost of teen mental health.</em></p>
+      </div>
+    </div>
+
+    <div class="callout callout-red">
+      <strong>What facilitates vs. disrupts ethical decision-making?</strong>
+      <strong>Facilitates:</strong> Clear values from leadership, accountability structures, psychological safety to speak up, culture that rewards long-term thinking<br><br>
+      <strong>Disrupts:</strong> Short-term profit pressure, groupthink ("everyone does it"), siloed decision-making, incentive structures that reward unethical behavior, lack of diverse perspectives
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Marketplace Dignity — the 3 Pillars</div>
+    <p>Dignity = being valued and respected for who you are as a human being. This isn't just "nice to have." Your professors' research across 25 large-scale studies found the same three levers matter everywhere — U.S., Nigeria, India, everywhere.</p>
+
+    <div class="dignity-diagram">
+      <div class="dignity-pillar">
+        <div class="dignity-icon">👁️</div>
+        <h4>Representation</h4>
+        <p>Do customers see themselves reflected in your brand, ads, products? Do they feel <em>seen</em>?</p>
+        <div class="example">Dove's "Real Beauty" campaign — showing actual women, not just models, felt like representation.</div>
+      </div>
+      <div class="dignity-pillar">
+        <div class="dignity-icon">🎛️</div>
+        <h4>Agency</h4>
+        <p>Do customers feel in control? Can they make meaningful choices, opt out, customize?</p>
+        <div class="example">Hidden auto-renewal charges strip agency. Easy cancellation restores it.</div>
+      </div>
+      <div class="dignity-pillar">
+        <div class="dignity-icon">⚖️</div>
+        <h4>Equity</h4>
+        <p>Are customers treated fairly relative to others? Is pricing, access, or service distributed justly?</p>
+        <div class="example">Price gouging during disasters — same company, same product, massive equity violation.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-green">
+      <strong>The business case — why dignity → higher CLV</strong>
+      When dignity is affirmed: customers are happier, more likely to return, more likely to recommend you. When it's denied: they leave AND they remember. Dignity = retention = CLV. This is why your profs call it the "cornerstone" — it's not just moral, it's profitable.
+    </div>
+
+    <div class="exam-tip">
+      <div class="exam-tip-icon">🎯</div>
+      <div>
+        <h4>Exam tip — dignity + CLV connection</h4>
+        <p>They will likely give you a scenario and ask how violating/affirming dignity would affect CLV parameters. Affirmed dignity → higher retention rate (r goes up) → higher CLV. Denied dignity → lower r, potential negative WOM, lower m over time.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SECTION 2: FRAMEWORK ===================== -->
+<div id="framework" class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <h2>What is Marketing?</h2>
+      <div class="section-subtitle">5 C's · 4 P's · Strategic orientations · Product vs. customer focused</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Master Planning Process — How it All Connects</div>
+    <p>Here's the thing: marketing isn't just ads and logos. It's a full strategic process. The 5 C's and 4 P's are your framework for going from "understanding the world" to "making decisions." Think of it as two phases:</p>
+    <div class="callout callout-blue">
+      <strong>Phase 1 — Analyze (5 C's) → Phase 2 — Execute (4 P's)</strong>
+      You can't design tactics without understanding the environment. 5 C's tell you WHAT IS. STP tells you WHO to focus on. 4 P's tell you HOW to reach them.
+    </div>
+
+    <div style="display:flex;align-items:flex-start;gap:32px;flex-wrap:wrap;margin-top:16px;">
+      <div class="diagram-5c">
+        <div class="circles-container">
+          <div class="circle c-context"><div style="position:absolute;bottom:12px;font-size:12px;font-weight:700;">CONTEXT<br><span style="font-size:10px;font-weight:400;">(PESTLE)</span></div></div>
+          <div class="circle c-collab"><div style="position:absolute;bottom:18px;font-size:12px;font-weight:700;">COLLABORATORS<br><span style="font-size:10px;font-weight:400;">& COMPETITORS</span></div></div>
+          <div class="circle c-customers"><div style="font-size:12px;font-weight:700;text-align:center;">CUSTOMERS<br><span style="font-size:10px;font-weight:400;">+ COMPANY</span></div></div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:220px;">
+        <div style="margin-bottom:16px;">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;color:var(--accent);">The 5 C's (Situation Analysis)</div>
+          <div style="font-size:13px;line-height:1.8;color:#555;">
+            <b>Customers</b> — What do they need? Who are they?<br>
+            <b>Company</b> — What can we actually do? Our strengths?<br>
+            <b>Competitors</b> — Who else is competing for this customer?<br>
+            <b>Collaborators</b> — Suppliers, partners, channel partners<br>
+            <b>Context</b> — PESTLE environment
+          </div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;color:var(--red);">The 4 P's (Tactical Execution)</div>
+          <div style="font-size:13px;line-height:1.8;color:#555;">
+            <b>Product</b> — What are we offering?<br>
+            <b>Price</b> — What do we charge?<br>
+            <b>Promotion</b> — How do we communicate?<br>
+            <b>Place</b> — Where/how do customers access it?
+          </div>
+        </div>
+        <div class="callout callout-gold" style="margin:0;">
+          <strong>The two core principles</strong>
+          Inner circle = <b>Principle of Customer Value</b> (EVC + emotional value)<br>
+          Second circle = <b>Principle of Differential Advantage</b> (SWOT vs. competitors)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">How We Got to Customer-Centricity — The Timeline</div>
+    <p>Companies didn't always think about customers this way. Here's the evolution:</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <h4>Production Orientation (early 1900s)</h4>
+        <p>"We make it, people will buy it." Focus = manufacturing efficiency. Henry Ford: "Any color as long as it's black." Works when demand > supply.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <h4>Sales Orientation (mid-1900s)</h4>
+        <p>"We need to push this product." Focus = selling and advertising whatever we make. Problem: you're still not asking what people WANT.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <h4>Marketing Orientation (1970s-90s)</h4>
+        <p>"Let's figure out what customers want, THEN make it." Focus = market research, product-market fit. Better, but still mass market thinking.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <h4>Customer-Centricity (today)</h4>
+        <p>Focus on the individual customer's lifetime value. Not just "what does the market want?" but "what do <em>my best customers</em> need, and how do I keep them?" Technology made this possible — data, personalization, CRM.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Product-Focused vs. Customer-Focused Marketing</div>
+    <div class="grid-2">
+      <div class="mini-card" style="border-left: 4px solid #999;">
+        <h4 style="color:#666;">Product-Focused 📦</h4>
+        <p><b>Goal:</b> Grow market share — get more people to buy your product</p>
+        <p><b>Metric:</b> Units sold, market share %</p>
+        <p><b>Strategy:</b> Mass distribution, broad advertising, compete on price or features</p>
+        <p style="font-size:12px;color:#888;margin-top:8px;"><em>Mindset: "How do we sell more Tide to more households?"</em></p>
+      </div>
+      <div class="mini-card" style="border-left: 4px solid var(--accent);">
+        <h4 style="color:var(--accent);">Customer-Focused 🎯</h4>
+        <p><b>Goal:</b> Grow customer share (share of wallet) — get more from existing high-value customers</p>
+        <p><b>Metric:</b> CLV, retention, revenue per customer</p>
+        <p><b>Strategy:</b> Personalization, loyalty programs, cross-sell, deepen relationships</p>
+        <p style="font-size:12px;color:#888;margin-top:8px;"><em>Mindset: "Who are our best customers and how do we keep them?"</em></p>
+      </div>
+    </div>
+    <div class="callout callout-gold">
+      <strong>Why the shift happened</strong>
+      Technology changed everything. Companies can now track individual customers, personalize offers, measure CLV. Competition intensified — you can't just push products anymore, customers have infinite choices. Power shifted from manufacturers to consumers.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Collaborators & Channels — The Competitive Interplay</div>
+    <p>Collaborators are your partners in getting to market — distributors, retailers, wholesalers, suppliers. But here's the thing: your competitors also compete for those same collaborators and channels. Walmart can choose to stock Pepsi OR Coke. Netflix negotiates with studios who also sell to Disney+. Your competitive environment directly affects whether you can even <em>access</em> your collaborators.</p>
+    <div class="callout callout-blue">
+      <strong>How companies adjust to competition for channels</strong>
+      Exclusive deals, co-marketing, better margins for partners, investing in direct-to-consumer (DTC) to bypass the channel entirely, or building brand so strong that retailers HAVE to carry you.
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SECTION 3: STP ===================== -->
+<div id="stp" class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <h2>Segmentation, Targeting & Positioning</h2>
+      <div class="section-subtitle">STP process · Types of segmentation · Targeting matrix · Positioning statements</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Big Idea Behind STP</div>
+    <p>Not everyone is your customer. And even if they are, you can't talk to everyone the same way. STP is about making the strategic choice of <em>who</em> to serve, <em>how</em> to beat competitors for them, and <em>what</em> you want them to think of you.</p>
+    <div style="display:flex;align-items:center;gap:0;margin:20px 0;border-radius:10px;overflow:hidden;font-size:14px;">
+      <div style="background:var(--accent);color:white;padding:20px 24px;flex:1;text-align:center;">
+        <div style="font-size:22px;margin-bottom:6px;">🗂️</div>
+        <div style="font-weight:700;margin-bottom:4px;">SEGMENT</div>
+        <div style="font-size:12px;opacity:0.85;">Divide the market into groups with similar needs/behaviors</div>
+      </div>
+      <div style="background:#E8E0D4;color:#333;padding:12px;font-size:20px;">→</div>
+      <div style="background:var(--red);color:white;padding:20px 24px;flex:1;text-align:center;">
+        <div style="font-size:22px;margin-bottom:6px;">🎯</div>
+        <div style="font-weight:700;margin-bottom:4px;">TARGET</div>
+        <div style="font-size:12px;opacity:0.85;">Evaluate & choose which segment(s) to pursue</div>
+      </div>
+      <div style="background:#E8E0D4;color:#333;padding:12px;font-size:20px;">→</div>
+      <div style="background:var(--green);color:white;padding:20px 24px;flex:1;text-align:center;">
+        <div style="font-size:22px;margin-bottom:6px;">📍</div>
+        <div style="font-weight:700;margin-bottom:4px;">POSITION</div>
+        <div style="font-size:12px;opacity:0.85;">Define what you want your brand to mean in that target's mind</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Types of Segmentation — Strengths & Weaknesses</div>
+    <table class="seg-table">
+      <tr>
+        <th>Type</th>
+        <th>How you segment</th>
+        <th>Example</th>
+        <th>Strength</th>
+        <th>Weakness</th>
+      </tr>
+      <tr>
+        <td><b>Demographic</b></td>
+        <td>Age, gender, income, education, family size</td>
+        <td>Luxury cars → high-income 45-65yr olds</td>
+        <td>Easy to measure, lots of data</td>
+        <td><tag class="tag-red">BIAS RISK</tag> Assumes people with same demographics want the same things</td>
+      </tr>
+      <tr>
+        <td><b>Geographic</b></td>
+        <td>Country, region, city, zip code</td>
+        <td>Snow boots → northeast U.S. in winter</td>
+        <td>Easy to target, relevant for physical products</td>
+        <td>Ignores differences within a region</td>
+      </tr>
+      <tr>
+        <td><b>Psychographic</b></td>
+        <td>Values, personality, lifestyle, attitudes</td>
+        <td>Patagonia → environmentally conscious adventurers</td>
+        <td>Deep insight, strong emotional resonance</td>
+        <td>Hard to measure, expensive to gather</td>
+      </tr>
+      <tr>
+        <td><b>Behavioral</b></td>
+        <td>Usage rate, purchase occasion, CLV, loyalty</td>
+        <td>Starbucks → daily customers vs. weekly vs. occasional</td>
+        <td><tag class="tag-green">MOST PREDICTIVE</tag> Based on what people actually DO</td>
+        <td>Requires transaction data, can miss new customers</td>
+      </tr>
+      <tr>
+        <td><b>Needs-based</b></td>
+        <td>What specific job/problem are they trying to solve?</td>
+        <td>Coffee for "morning ritual" vs. "pure caffeine fix"</td>
+        <td>Most strategically powerful, drives product design</td>
+        <td>Hard to operationalize for targeting</td>
+      </tr>
+    </table>
+
+    <div class="callout callout-red">
+      <strong>Why to question gender-based (and profile-based) segmentation</strong>
+      Gender segmentation assumes all women want X and all men want Y. That's a lazy proxy that reinforces stereotypes and misses huge opportunities. You're essentially saying "demographic trait predicts behavior" — but behavior-based segmentation is way more accurate. Same problem with age-based segmentation. The bias: you segment BY the profile instead of BY the actual need or behavior, and you end up talking to the wrong people or missing your real buyers.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Mass-to-1-to-1 Trade-off — THE Key Segmentation Tension</div>
+    <p>This is one of the most fundamental trade-offs in all of marketing. The more targeted you get, the more effective your marketing is — but the more it costs per person reached.</p>
+
+    <div style="margin: 20px 0;">
+      <div style="display:flex;align-items:stretch;gap:0;border-radius:10px;overflow:hidden;">
+        <div style="background:#F5F0E8;border:1px solid #E8E0D4;padding:20px;flex:1;text-align:center;">
+          <div style="font-size:28px;margin-bottom:6px;">📺</div>
+          <div style="font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Mass Marketing</div>
+          <div style="font-size:12px;color:#666;">Economies of scale<br>Low cost per person reached<br>Low effectiveness (waste)</div>
+          <div style="margin-top:10px;"><tag class="tag-red">High efficiency</tag> <tag>Low effectiveness</tag></div>
+        </div>
+        <div style="background:#E8E0D4;display:flex;align-items:center;padding:8px;font-size:20px;color:#888;">⟺</div>
+        <div style="background:#EFF4FA;border:1px solid #C5D8EF;padding:20px;flex:1;text-align:center;">
+          <div style="font-size:28px;margin-bottom:6px;">📊</div>
+          <div style="font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Segment Marketing</div>
+          <div style="font-size:12px;color:#666;">Moderate cost<br>Moderate effectiveness<br>The sweet spot for most firms</div>
+          <div style="margin-top:10px;"><tag class="b">Balanced</tag></div>
+        </div>
+        <div style="background:#E8E0D4;display:flex;align-items:center;padding:8px;font-size:20px;color:#888;">⟺</div>
+        <div style="background:#EAF4EE;border:1px solid #B7D9C4;padding:20px;flex:1;text-align:center;">
+          <div style="font-size:28px;margin-bottom:6px;">📱</div>
+          <div style="font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">1-to-1 / Personalization</div>
+          <div style="font-size:12px;color:#666;">High cost<br>Maximum relevance<br>Requires data infrastructure</div>
+          <div style="margin-top:10px;"><tag>Low efficiency</tag> <tag class="g">High effectiveness</tag></div>
+        </div>
+      </div>
+    </div>
+    <p><strong>Tactical vs. Strategic segmentation:</strong> Tactical = who do we target with THIS ad campaign right now. Strategic = who is the entire business built around serving? Strategic segmentation is much higher stakes — it shapes your product, pricing, distribution, everything.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Good Segmentation — the MADS criteria</div>
+    <p>Not every way to divide customers is useful. A good segment must be:</p>
+    <div class="grid-2">
+      <div class="callout callout-blue" style="margin:0;">
+        <strong>Measurable</strong> Can you actually quantify the size and characteristics of this segment? (You can't target "people who are stressed" if you can't identify them.)
+      </div>
+      <div class="callout callout-green" style="margin:0;">
+        <strong>Substantial</strong> Is it big and profitable enough to be worth the dedicated effort? A segment of 50 people might not justify a separate strategy.
+      </div>
+      <div class="callout callout-gold" style="margin:0;">
+        <strong>Accessible</strong> Can you actually reach them with your marketing and distribution? A perfect segment you can't reach is useless.
+      </div>
+      <div class="callout callout-red" style="margin:0;">
+        <strong>Differentiable + Actionable</strong> Do they actually respond differently to different offers? And can your firm actually execute differently for them?
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Targeting — Choosing Your Segment</div>
+    <p>Once you've identified possible segments, you need to pick which ones to go after. This is where the <strong>Attractiveness vs. Competitive Strength Matrix</strong> (GE/McKinsey Matrix) comes in:</p>
+
+    <div style="display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:280px;">
+        <div style="font-size:12px;font-weight:700;text-align:center;margin-bottom:6px;color:#888;text-transform:uppercase;letter-spacing:1px;">← Attractiveness of Segment →</div>
+        <div class="matrix-grid">
+          <div style="grid-column:1;grid-row:1;"></div>
+          <div class="matrix-label" style="grid-column:2;grid-row:1;">HIGH</div>
+          <div class="matrix-label" style="grid-column:3;grid-row:1;">LOW</div>
+          <div class="matrix-label" style="grid-column:1;grid-row:2;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;">HIGH FIT</div>
+          <div class="matrix-cell matrix-perfect" style="grid-column:2;grid-row:2;">🏆 DOMINATE<br><span style="font-size:11px;font-weight:400;">Perfect — go all in</span></div>
+          <div class="matrix-cell matrix-consider" style="grid-column:3;grid-row:2;">🤔 CONSIDER<br><span style="font-size:11px;font-weight:400;">You can win, but is it worth it?</span></div>
+          <div class="matrix-label" style="grid-column:1;grid-row:3;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;">LOW FIT</div>
+          <div class="matrix-cell matrix-risky" style="grid-column:2;grid-row:3;">⚠️ RISKY<br><span style="font-size:11px;font-weight:400;">Attractive but you'll get beat</span></div>
+          <div class="matrix-cell matrix-avoid" style="grid-column:3;grid-row:3;">🚫 AVOID<br><span style="font-size:11px;font-weight:400;">Not attractive + can't win</span></div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:220px;">
+        <div class="callout callout-blue" style="margin:0 0 12px;">
+          <strong>What makes a segment attractive?</strong>
+          Size, growth rate, profitability potential, low price sensitivity, high need, few competitors already serving it
+        </div>
+        <div class="callout callout-gold" style="margin:0 0 12px;">
+          <strong>What makes it a fit for you?</strong>
+          Your current capabilities, resources, brand positioning, distribution reach, cost structure
+        </div>
+        <div class="callout callout-red" style="margin:0;">
+          <strong>Multiple segments = harder</strong>
+          Targeting multiple segments risks confusing your positioning. You can pull it off but you need to be deliberate and sometimes need completely separate sub-brands.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Positioning — Living in the Customer's Mind</div>
+    <p>Positioning is NOT about what your product <em>is</em>. It's about what your product <em>means</em> in the mind of your target customer. You're managing perception.</p>
+
+    <div class="callout callout-blue">
+      <strong>The positioning statement formula</strong>
+      "For [TARGET SEGMENT], [BRAND] is the [CATEGORY/FRAME OF REFERENCE] that [KEY BENEFIT/POD] because [REASON TO BELIEVE]."<br><br>
+      <em>Example: For busy professionals who don't have time to cook, Blue Apron is the meal kit delivery service that combines convenience with culinary creativity because they partner with top chefs to create restaurant-quality recipes with pre-measured ingredients delivered to your door.</em>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card" style="border-left:4px solid var(--green);">
+        <h4 style="color:var(--green);">✅ Good positioning</h4>
+        <p>Specific and ownable. Clear frame of reference (what category). Real POD (point of difference vs. competitors). Believable reason why. Resonates with the target's actual need.</p>
+      </div>
+      <div class="mini-card" style="border-left:4px solid var(--red);">
+        <h4 style="color:var(--red);">❌ Bad positioning</h4>
+        <p>Vague ("high quality for everyone"). No clear competitor context. Benefit you can't credibly own. Targets everyone, which means no one. Doesn't match the actual product.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:16px;">Positioning <strong>evolves</strong> as the market matures. Early on: educate (what category even is this?). Growth: differentiate (why us?). Maturity: reinforce and defend your niche OR reposition to reset your PLC.</p>
+  </div>
+</div>
+
+<!-- ===================== SECTION 4: JOURNEY ===================== -->
+<div id="journey" class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <h2>Consumer Decision Journey</h2>
+      <div class="section-subtitle">Old funnel vs. circular journey · System 1 vs. System 2 · Journey-System Analysis</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Old Model: The Funnel</div>
+    <p>For decades, marketers used the funnel. The idea: consumers start aware of many brands, progressively narrow down, and eventually buy. Marketers "push" messages at each stage.</p>
+
+    <div class="funnel">
+      <div class="funnel-step">
+        <div class="funnel-bar" style="width:100%;background:#1A3A5C;">AWARENESS — I've heard of you</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-bar" style="width:85%;background:#2D5A8C;">FAMILIARITY — I know something about you</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-bar" style="width:65%;background:#C8102E;">CONSIDERATION — I'm thinking about buying you</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-bar" style="width:45%;background:#E8602A;">PURCHASE — I bought you</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-bar" style="width:30%;background:#2D6A4F;">LOYALTY — I keep buying you</div>
+      </div>
+    </div>
+
+    <div class="callout callout-blue">
+      <strong>What the funnel still gets right</strong>
+      It's useful for diagnosing WHERE you're losing people. Is your issue awareness? Consideration? Conversion? Understanding the bottleneck tells you where to invest. It also helps compare brand strength vs. competitors at each stage.
+    </div>
+    <div class="callout callout-red">
+      <strong>What's wrong with the funnel</strong>
+      It's linear and it's passive (assumes consumers just receive pushes). It undervalues post-purchase (loyalty loop). It ignores how internet changed active research. And the consideration set can actually EXPAND after purchase trigger, not just narrow.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The New Model: McKinsey's Circular Journey</div>
+    <p>McKinsey's research (across auto, skincare, insurance, electronics, telecom) showed that real consumer behavior is much more circular and complex. The key insight: consumers go through four phases, and they can loop back or shortcut.</p>
+
+    <div class="journey-diagram">
+      <div class="journey-title">THE CONSUMER DECISION JOURNEY</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div class="journey-node">
+          <h4>⚡ Trigger</h4>
+          <p>Something prompts them to consider buying. Could be a life event, an ad, running out of something, seeing a friend with it.</p>
+          <p style="margin-top:6px;font-size:11px;color:#aaa;font-style:italic;">Marketers: make sure triggers lead to YOUR brand in the consideration set</p>
+        </div>
+        <div class="journey-node">
+          <h4>💭 Initial Consideration Set</h4>
+          <p>The SMALL number of brands they think of right after the trigger. Getting INTO this set is critical — most research shows 3-4 brands max.</p>
+          <p style="margin-top:6px;font-size:11px;color:#aaa;font-style:italic;">Marketers: invest in brand awareness so you're top-of-mind</p>
+        </div>
+        <div class="journey-node">
+          <h4>🔍 Active Evaluation</h4>
+          <p>They research. Google, YouTube, reviews, ask friends. The consideration set can shift here — brands not initially considered can be added! WOM is HUGE here.</p>
+          <p style="margin-top:6px;font-size:11px;color:#aaa;font-style:italic;">Marketers: own the search results, get reviews, make content</p>
+        </div>
+        <div class="journey-node">
+          <h4>🛒 Moment of Purchase + Post-Purchase</h4>
+          <p>They buy. Then experience it. If good → loyalty loop (skip evaluation next time, go straight to purchase). If bad → they leave + negative WOM.</p>
+          <p style="margin-top:6px;font-size:11px;color:#aaa;font-style:italic;">Marketers: nail the post-purchase experience. This is CLV.</p>
+        </div>
+      </div>
+      <div style="background:rgba(232,184,75,0.15);border:1px solid rgba(232,184,75,0.3);border-radius:8px;padding:12px;text-align:center;">
+        <span style="color:var(--gold);font-weight:700;font-size:13px;">🔄 LOYALTY LOOP</span>
+        <span style="color:#CCC;font-size:13px;"> — satisfied customers skip evaluation entirely and go straight back to purchase. This is the MOST valuable state for any brand.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">System 1 vs. System 2 — How People Actually Think</div>
+    <p>From Kahneman's "Thinking, Fast and Slow." People don't always make rational, deliberate decisions — and understanding which mode they're in lets you design better marketing.</p>
+
+    <table class="sys-table">
+      <tr>
+        <th></th>
+        <th>SYSTEM 1 — Fast Brain 🧠⚡</th>
+        <th>SYSTEM 2 — Slow Brain 🧠💭</th>
+      </tr>
+      <tr>
+        <td>Speed</td>
+        <td>Fast, automatic</td>
+        <td>Slow, deliberate</td>
+      </tr>
+      <tr>
+        <td>Effort</td>
+        <td>Low effort, effortless</td>
+        <td>High effort, requires concentration</td>
+      </tr>
+      <tr>
+        <td>Logic</td>
+        <td>Emotional, intuitive</td>
+        <td>Rational, analytical</td>
+      </tr>
+      <tr>
+        <td>Examples</td>
+        <td>Grabbing your usual coffee brand, impulse buy at checkout, seeing a logo you recognize</td>
+        <td>Comparing mortgage rates, buying a car, choosing a college</td>
+      </tr>
+      <tr>
+        <td>Triggered by</td>
+        <td>Habit, familiarity, emotion, heuristics, cognitive load</td>
+        <td>High stakes, unfamiliar category, lots of money, time pressure</td>
+      </tr>
+      <tr>
+        <td>Marketing implication</td>
+        <td>Simple visuals, emotional ads, branding, easy UX, convenience</td>
+        <td>Feature comparisons, detailed specs, testimonials, ROI calculators</td>
+      </tr>
+    </table>
+
+    <div class="callout callout-red">
+      <strong>The MISMATCH problem — this is exam gold</strong>
+      If your customer is in System 1 (impulse buy, late night, habit purchase) but your ad is System 2 (dense copy, lots of features, requires thinking) → MISMATCH. They tune out. Flip it: if someone is making a high-stakes System 2 decision (buying a laptop) but you only give them a vague emotional brand story → also a mismatch. They need specs and comparisons.<br><br>
+      <em>Exam question type: "Customer is scrolling Instagram late at night. They see an ad for a new snack. What processing system are they likely in? What type of ad would be most effective?"</em> → System 1. Simple, visual, emotional. Not a wall of nutritional text.
+    </div>
+
+    <p>The key for the Journey-System Analysis (from Class 9): at EACH stage of the decision journey, ask what system the consumer is using. A trigger at midnight when they're tired = System 1. Active evaluation comparing laptops = System 2. Design your touchpoints accordingly.</p>
+  </div>
+</div>
+
+<!-- ===================== SECTION 5: CLV ===================== -->
+<div id="clv" class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-block">
+      <h2>Customer Lifetime Value</h2>
+      <div class="section-subtitle">CLV formula · What raises/lowers it · Heterogeneity · Blue Apron case</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Why CLV? Why Not Just Look at One Transaction?</div>
+    <p>Imagine two customers. Customer A buys a $5 coffee once. Customer B buys a $5 coffee every single day for 10 years. Same transaction. Completely different value. Single-transaction thinking completely misses this.</p>
+    <p>CLV is how we capture that: the <strong>net present value of all future profits from a customer, minus what it cost to acquire them</strong>. It tells you how much a customer is actually worth to your business over their entire relationship with you.</p>
+    <div class="callout callout-blue">
+      <strong>When is CLV analysis most valuable?</strong>
+      When initial purchase leads to repeat purchases. When acquisition cost exceeds the first transaction profit. When customers can churn (cancel, switch, stop buying). When customers vary a lot in value. That's basically every subscription, app, or repeat-purchase business.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The CLV Formula — Understanding Every Variable</div>
+
+    <div class="formula-box">
+      <div class="formula-name">Simple CLV</div>
+      <div class="formula-eq">CLV = Annual Contribution × Years as Customer</div>
+      <div class="formula-vars">Quick estimate when you don't have discount rates. Good for intuition building.</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-name">Infinite Horizon CLV (the real one)</div>
+      <div class="formula-eq">CLV = (m × r) / (1 + WACC − r) − CAC</div>
+      <div class="formula-vars">
+        <span>m</span> = margin per period (profit while they're a customer) — AOR × RPO × CM<br>
+        <span>r</span> = retention rate (probability they come back next period)<br>
+        <span>WACC</span> = weighted average cost of capital (discount rate; cost of money)<br>
+        <span>CAC</span> = customer acquisition cost (what you spent to get them)
+      </div>
+    </div>
+
+    <p style="margin-top:16px;">Let's make this real. Blue Apron example:</p>
+    <div class="becr-example">
+      <h4>Blue Apron CLV Calculation</h4>
+      <div class="calc-line">AOR (average orders/month) = 1.8 orders</div>
+      <div class="calc-line">RPO (revenue per order) = $57.30</div>
+      <div class="calc-line">CM (contribution margin) = 26%</div>
+      <div class="calc-line">m = 1.8 × 57.30 × 0.26 = <strong>$26.84/month</strong></div>
+      <div class="calc-line">r (retention rate) = 0.8211 (82.11% stay each month)</div>
+      <div class="calc-line">WACC = 1.53% per month (= 15% annual)</div>
+      <div class="calc-line">CAC = $100</div>
+      <div class="calc-line">CLV = (26.84 × 0.8211) / (1 − 0.8211 + 0.0153) − 100 = $113.40 − $100 = <strong>$13.40</strong></div>
+    </div>
+
+    <div class="callout callout-gold">
+      <strong>What RAISES CLV?</strong>
+      ↑ Higher margin (m) — raise prices or cut variable costs<br>
+      ↑ Higher retention rate (r) — reduce churn, improve product, loyalty programs<br>
+      ↓ Lower CAC — cheaper acquisition channels, referrals, viral growth<br>
+      ↓ Lower WACC — structural, less in your control<br><br>
+      <strong>What LOWERS CLV?</strong>
+      ↓ Low margin, ↓ High churn (low r), ↑ High CAC, ↑ High WACC
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Heterogeneity Problem — Why Averaging Destroys Insight</div>
+    <p>This is the most important lesson from Blue Apron. When you average all your customers together, you hide the real story. Here's what Blue Apron found:</p>
+
+    <div style="overflow-x:auto;margin:16px 0;">
+      <table class="seg-table">
+        <tr>
+          <th>Segment</th>
+          <th>NPV of Profits</th>
+          <th>CLV (net of CAC)</th>
+          <th>CLV-to-CAC</th>
+          <th>Verdict</th>
+        </tr>
+        <tr>
+          <td><b>Overall (1-segment avg)</b></td>
+          <td>$113.40</td>
+          <td>$13.40</td>
+          <td>0.13</td>
+          <td><tag>Borderline</tag></td>
+        </tr>
+        <tr>
+          <td><b>High Loyalty (46%)</b></td>
+          <td>$266.70</td>
+          <td>$166.60</td>
+          <td>1.67</td>
+          <td><tag class="g">INVEST ✅</tag></td>
+        </tr>
+        <tr>
+          <td><b>Low Loyalty (54%)</b></td>
+          <td>$20.00</td>
+          <td>−$80.00</td>
+          <td>−0.80</td>
+          <td><tag class="tag-red">LOSING MONEY ❌</tag></td>
+        </tr>
+        <tr>
+          <td><b>Overall (2-segment)</b></td>
+          <td>$133.60</td>
+          <td>$33.60</td>
+          <td>0.34</td>
+          <td><tag>Better picture</tag></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="callout callout-red">
+      <strong>The takeaway — averaging is dangerous</strong>
+      If you just looked at the overall 1-segment CLV, you'd think "meh, $13.40 per customer, maybe worth it." But once you break it down, you see 54% of your customers are actively DESTROYING value. You should be spending $0 trying to acquire more low-loyalty customers — you're losing $80 on each of them. Instead, pour resources into finding and keeping more people like your high-loyalty segment.
+    </div>
+
+    <div class="callout callout-blue">
+      <strong>CLV/CAC vs. WACC — the investment decision</strong>
+      If CLV/CAC > WACC (cost of capital): your return on customer acquisition is greater than what it costs to borrow money. Borrow more and grow. If CLV/CAC < WACC: you're destroying value with every new customer acquired. Do NOT expand.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">How CLV Changes Strategic Priorities</div>
+    <p>CLV thinking completely flips how you allocate resources:</p>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4 style="color:#999;">Old thinking (transaction-based)</h4>
+        <p>Spend on whoever buys most units right now. Discount to drive volume. Focus on market share. Treat all customers the same.</p>
+      </div>
+      <div class="mini-card" style="border:2px solid var(--accent);">
+        <h4 style="color:var(--accent);">CLV thinking</h4>
+        <p>Spend to acquire and RETAIN high-CLV customers. Sometimes lose money on first transaction if LTV is positive. Focus on customer share. Invest more in retention programs, not just acquisition.</p>
+      </div>
+    </div>
+    <p style="margin-top:16px;">Also: CLV directly connects to dignity. Customers whose dignity is affirmed → stay longer (↑r) → spend more (↑m) → refer others (↓CAC). It's the business case made real.</p>
+  </div>
+</div>
+
+<!-- ===================== SECTION 6: PLC ===================== -->
+<div id="plc" class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-block">
+      <h2>Product Life Cycle & Bass Model</h2>
+      <div class="section-subtitle">PLC stages · Bass model p & q · ACCORD · Skimming vs. penetration · Decline strategies</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Product Life Cycle — The Big Picture</div>
+    <p>Every product goes through a lifecycle. Understanding where your product is tells you what strategies are available and what traps to avoid.</p>
+
+    <div class="plc-stages">
+      <div class="plc-stage plc-intro">
+        <h4>Introduction</h4>
+        <ul>
+          <li>Low sales, high risk</li>
+          <li>Limited competition</li>
+          <li>Educate the market</li>
+          <li>Latent segmentation</li>
+          <li>High losses typical</li>
+        </ul>
+      </div>
+      <div class="plc-stage plc-growth">
+        <h4>Growth</h4>
+        <ul>
+          <li>Sales takeoff 🚀</li>
+          <li>Competition enters fast</li>
+          <li>Imitate/differentiate?</li>
+          <li>Profitability rises</li>
+          <li>Segmentation emerges</li>
+        </ul>
+      </div>
+      <div class="plc-stage plc-maturity">
+        <h4>Maturity</h4>
+        <ul>
+          <li>Fierce competition</li>
+          <li>Experienced buyers</li>
+          <li>Fight on ALL 4 P's</li>
+          <li>Cost-cutting key</li>
+          <li>Market share focus</li>
+        </ul>
+      </div>
+      <div class="plc-stage plc-decline">
+        <h4>Decline</h4>
+        <ul>
+          <li>Sales falling</li>
+          <li>Competition fading</li>
+          <li>Shrinking segments</li>
+          <li>Exit or niche?</li>
+          <li>Milk the brand</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-gold">
+      <strong>Why "crossing the chasm" matters</strong>
+      Between Early Adopters and the Early Majority, there's a gap — the chasm. Early adopters are tech enthusiasts and visionaries who tolerate bugs and love novelty. The Early Majority is pragmatic and risk-averse — they need proof it works. If you can't translate your product from "cool for nerds" to "useful for normal people," you die in the chasm. Most product failures happen here. You have to change your messaging, your distribution, sometimes your product itself.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Bass Model — Predicting Adoption Curves</div>
+    <p>Frank Bass (1969) figured out that you can model how a product spreads through a market using just two forces: people who try it independently (innovators) and people who adopt because they see others doing it (imitators).</p>
+
+    <div class="formula-box">
+      <div class="formula-name">Bass Diffusion Model</div>
+      <div class="formula-eq">n(t) = p × [M − N(t)] + q × N(t)/M × [M − N(t)]</div>
+      <div class="formula-vars">
+        <span>n(t)</span> = new adopters at time t<br>
+        <span>M</span> = total market potential (max possible adopters)<br>
+        <span>p</span> = coefficient of innovation (external influence / advertising effect)<br>
+        <span>N(t)</span> = cumulative adopters so far<br>
+        <span>q</span> = coefficient of imitation (WOM / social influence effect)
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card" style="border-left:4px solid var(--accent);">
+        <h4 style="color:var(--accent);">p — Innovation coefficient</h4>
+        <p>How likely is someone to adopt WITHOUT needing to see others do it first? Driven by ads, mass media, press coverage. High p = product spreads early even before WOM kicks in.</p>
+        <p style="font-size:12px;color:#888;margin-top:8px;">Range: ~0 to 0.30. Average: 0.030. A high-p product = books, durables, things people research independently.</p>
+      </div>
+      <div class="mini-card" style="border-left:4px solid var(--red);">
+        <h4 style="color:var(--red);">q — Imitation coefficient</h4>
+        <p>How much does adoption spread via social influence? Higher q = more viral, more social proof-driven. Creates the classic S-curve with a sharp peak.</p>
+        <p style="font-size:12px;color:#888;margin-top:8px;">Range: ~0.30 to 0.90. Average: 0.38. High q = fashion, social apps, games — anything "better when everyone has it."</p>
+      </div>
+    </div>
+
+    <div class="callout callout-red">
+      <strong>Pokémon Go — what the Bass model tells us</strong>
+      Pokémon Go had an extremely HIGH q (massive social imitation — you saw everyone outside playing it, FOMO was intense) and relatively low p (you didn't hear about it from ads, you saw your friends playing it). This created an insanely fast, sharp spike — then a collapse just as fast, because when imitation is the main driver, if the product experience disappoints, people stop spreading the word and the whole thing deflates. It also means it's a fad pattern, not a sustained phenomenon.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ACCORD — What Makes Products Spread Fast or Slow</div>
+    <p>Before a product even gets to the Bass model, you need to know whether your target market will adopt it. ACCORD gives you the framework:</p>
+
+    <div class="grid-2">
+      <div class="callout callout-blue" style="margin:0;">
+        <strong>A — Advantage</strong>
+        Is it clearly better than the existing solution? Higher perceived relative advantage = faster adoption. Pokémon Go had massive advantage (nothing else like it).
+      </div>
+      <div class="callout callout-green" style="margin:0;">
+        <strong>C — Compatibility</strong>
+        Does it fit with existing habits, values, infrastructure? Smartphones made Pokémon Go compatible. A product requiring behavior change faces friction.
+      </div>
+      <div class="callout callout-blue" style="margin:0;">
+        <strong>C — Complexity (low = good)</strong>
+        Is it simple to understand and use? High complexity slows adoption. Pokémon Go was dead simple to start — open the app, walk around, catch things.
+      </div>
+      <div class="callout callout-gold" style="margin:0;">
+        <strong>O — Observability</strong>
+        Can others see you using it? High observability accelerates WOM. Everyone saw people on the street looking at their phones catching Pokémon.
+      </div>
+      <div class="callout callout-green" style="margin:0;">
+        <strong>R — Risk (low = good)</strong>
+        What do you lose if it doesn't work out? Free app = near-zero risk. Low risk → try it, maybe love it.
+      </div>
+      <div class="callout callout-red" style="margin:0;">
+        <strong>D — Divisibility (trialability)</strong>
+        Can you try it before committing? Freemium, free trials, samples all lower the barrier and speed up adoption.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Launch Strategies — Skimming vs. Penetration</div>
+    <div class="grid-2">
+      <div class="mini-card" style="border:2px solid var(--accent);">
+        <h4 style="color:var(--accent);">⬆️ Skimming</h4>
+        <p><strong>High price, low selling effort.</strong> You're targeting early adopters who WANT to be first and will pay a premium. You maximize margin per unit early on.</p>
+        <p style="margin-top:8px;font-size:12px;color:#666;"><strong>When to use:</strong> Strong innovation / patent protection, inelastic early adopters, no mass competition yet, need to recoup R&D fast.</p>
+        <p style="font-size:12px;color:#888;font-style:italic;margin-top:6px;">Example: iPhone at launch. $499 when competitors were $99.</p>
+      </div>
+      <div class="mini-card" style="border:2px solid var(--red);">
+        <h4 style="color:var(--red);">⬇️ Fast Penetration</h4>
+        <p><strong>Low price, high selling effort.</strong> You're going for market share fast. Low margins but high volume. Get to scale before competitors catch up.</p>
+        <p style="margin-top:8px;font-size:12px;color:#666;"><strong>When to use:</strong> Network effects matter (value increases with users), strong competition threat, elastic demand, need to build habits fast.</p>
+        <p style="font-size:12px;color:#888;font-style:italic;margin-top:6px;">Example: Uber entering new cities — subsidize rides heavily to grab market share fast.</p>
+      </div>
+    </div>
+    <div class="callout callout-gold">
+      <strong>Pioneer advantage — NOT always first mover wins</strong>
+      Pioneer advantages: brand association with category, learning curve advantages, switching costs, prime shelf space/partnerships, loyal early customers. BUT first movers also take all the R&D risk, educate the market (benefiting followers), and may get the wrong product. Fast followers can let the pioneer do the heavy lifting, then enter with a better, cheaper product. Example: MySpace pioneered social networking. Facebook won.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Breaking Out of Maturity + Decline Strategies</div>
+    <p>Maturity isn't a death sentence if you're strategic about it.</p>
+    <div class="grid-3">
+      <div class="mini-card" style="border-left:4px solid var(--accent);">
+        <h4 style="color:var(--accent);">Breakaway Positioning</h4>
+        <p>Combine features from totally different categories to be seen as something new. Repositions you back to growth.</p>
+        <p style="font-size:11px;color:#888;font-style:italic;margin-top:6px;">Swatch — combined fashion watch + status symbol + art object. Not just a watch.</p>
+      </div>
+      <div class="mini-card" style="border-left:4px solid var(--gold);">
+        <h4 style="color:#8B6914;">Reverse Positioning</h4>
+        <p>Strip away features customers expect in the category. Add surprising new ones. Resets expectations.</p>
+        <p style="font-size:11px;color:#888;font-style:italic;margin-top:6px;">IKEA: no delivery, no assembly, no showroom service. BUT showrooms, design, value. Commerce Bank: no fees, Sundays open.</p>
+      </div>
+      <div class="mini-card" style="border-left:4px solid var(--green);">
+        <h4 style="color:var(--green);">Stealth Positioning</h4>
+        <p>Associate a "tainted" product with an accepted category to overcome resistance and advance to growth.</p>
+        <p style="font-size:11px;color:#888;font-style:italic;margin-top:6px;">Mac Mini — not a "computer" (intimidating), it's an accessory for your display. Framed for non-techies.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:16px;"><strong>Four decline strategies (the 4-box):</strong></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0;border-radius:10px;overflow:hidden;">
+      <div style="background:#EFF4FA;padding:16px;border-radius:0;">
+        <div style="font-weight:700;font-size:13px;color:var(--accent);margin-bottom:4px;">🔄 Maintain</div>
+        <div style="font-size:12px;color:#555;">Keep investing, hold position. Makes sense if you're the dominant player and decline is slow.</div>
+      </div>
+      <div style="background:#EAF4EE;padding:16px;">
+        <div style="font-weight:700;font-size:13px;color:var(--green);margin-bottom:4px;">🎯 Niche</div>
+        <div style="font-size:12px;color:#555;">Retreat to a small but loyal segment that still loves the product. Stop trying to be everything.</div>
+      </div>
+      <div style="background:#FDF7E9;padding:16px;">
+        <div style="font-weight:700;font-size:13px;color:#8B6914;margin-bottom:4px;">💰 Harvest</div>
+        <div style="font-size:12px;color:#555;">Milk the brand. Cut investment to minimum, maximize short-term cash. Brand is dying — get what you can before exit.</div>
+      </div>
+      <div style="background:#FEF0F0;padding:16px;">
+        <div style="font-weight:700;font-size:13px;color:var(--red);margin-bottom:4px;">🚪 Exit</div>
+        <div style="font-size:12px;color:#555;">Sell the brand, discontinue. Makes sense when decline is steep and there's no profitable niche left.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SECTION 7: MATH ===================== -->
+<div id="math" class="section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title-block">
+      <h2>Marketing Math</h2>
+      <div class="section-subtitle">All formulas with worked examples · When to use each one</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Foundation — Profit & Margins</div>
+
+    <div class="formula-box">
+      <div class="formula-name">Profit</div>
+      <div class="formula-eq">Profit = Revenue − Cost</div>
+      <div class="formula-vars">or: Profit = (Price × Units) − (Variable Cost × Units) − Fixed Cost</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-name">Unit Contribution (Unit Margin)</div>
+      <div class="formula-eq">Unit Contribution = Unit Price − Unit Variable Cost</div>
+      <div class="formula-vars">This is the profit per unit BEFORE fixed costs. The building block for everything else.</div>
+    </div>
+
+    <div class="callout callout-blue">
+      <strong>Example — Unit Contribution</strong>
+      Starbucks latte: sells for $6. Variable costs (milk, coffee, cup, labor): $2.50. Unit contribution = $6 − $2.50 = $3.50. Every latte sold contributes $3.50 toward fixed costs and then profit.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Breakeven Analysis</div>
+
+    <div class="formula-box">
+      <div class="formula-name">Breakeven Volume</div>
+      <div class="formula-eq">Breakeven Volume = Fixed Cost / Unit Contribution</div>
+      <div class="formula-vars">How many units do you need to sell to cover a fixed investment?</div>
+    </div>
+
+    <div class="callout callout-green">
+      <strong>Example — Starbucks loyalty program</strong>
+      Starbucks invests $1M in a new marketing campaign (fixed cost). Contribution per customer visit = $3.50. Breakeven visits = $1,000,000 / $3.50 = 285,714 visits needed. If average customer visits 25x/year, that's 285,714 / 25 = ~11,429 customers you need to retain/acquire via this campaign to break even.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ROI on Marketing Decisions</div>
+
+    <div class="formula-box">
+      <div class="formula-name">Return on Investment</div>
+      <div class="formula-eq">ROI = Incremental Gain / Cost of Investment</div>
+      <div class="formula-vars">Incremental Gain = Profit from the initiative MINUS what you would have made without it. Also expressed as CLV-to-CAC ratio.</div>
+    </div>
+
+    <div class="callout callout-blue">
+      <strong>Example — Blue Apron ROI</strong>
+      High-loyalty segment: CLV = $166.60, CAC = $100. ROI = CLV/CAC = 1.67 = 167% return. Compare to WACC of 15% — 167% >> 15%, so invest aggressively to get more high-loyalty customers. Low-loyalty: CLV = −$80. Every dollar spent acquiring them destroys value.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Cannibalization — The Unilever Problem</div>
+    <p>When you launch a NEW product into a category where you already have a product, the new product might steal sales from your own existing product — that's cannibalization. The question: is the new product profitable enough to justify those lost sales?</p>
+
+    <div class="formula-box">
+      <div class="formula-name">Break-Even Cannibalization Rate (BECR)</div>
+      <div class="formula-eq">BECR = New Product Unit Contribution / Old Product Unit Contribution</div>
+      <div class="formula-vars">This is the MAXIMUM acceptable cannibalization rate. As long as your ACTUAL cannibalization rate is BELOW the BECR, you're net positive. If actual > BECR → don't launch.</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-name">Actual Cannibalization Rate</div>
+      <div class="formula-eq">Cannibalization Rate = Units Lost (old product) / Units Gained (new product)</div>
+    </div>
+
+    <div class="callout callout-gold">
+      <strong>Example — Unilever Brazil: Ala detergent</strong>
+      Unilever had a premium detergent (high margin). They want to launch a low-price detergent "Ala" for lower-income customers. Ala's unit contribution = $0.50. Premium detergent unit contribution = $2.00. BECR = 0.50/2.00 = 0.25 = 25%. Meaning: for every 100 units of Ala sold, as long as fewer than 25 are stolen from the premium product (most should come from competitors or new customers who couldn't afford premium), it's worth doing. If the actual cannibalization rate ends up being 15%, you're fine. If it's 40%, don't launch.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Chain Analysis (Segment Value)</div>
+    <p>How do you figure out the financial size of a market segment? You chain together probabilities and multipliers. Think of it like: if I target X segment, how many actual buyers do I get and what are they worth?</p>
+    <div class="callout callout-blue">
+      <strong>Chain formula logic</strong>
+      Total market size × % in target segment × % aware of you × % who consider you × % who purchase × average revenue per customer = Segment Revenue. Each percentage is a "funnel multiplier" — plug in numbers from your research.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Economic Value to Customer (EVC)</div>
+    <p>EVC is what a product is worth to the customer in purely economic terms. The maximum price you can charge is the EVC — price it above EVC and no rational customer buys. Price below EVC and you're leaving money on the table.</p>
+
+    <div class="formula-box">
+      <div class="formula-name">Economic Value to Customer</div>
+      <div class="formula-eq">EVC = Reference Price + Value of Differentiation</div>
+      <div class="formula-vars">
+        <span>Reference Price</span> = price of the next-best alternative<br>
+        <span>Value of Differentiation</span> = economic value of your advantages minus disadvantages vs. the reference product<br><br>
+        Your pricing sweet spot: above costs, below EVC, giving customer enough value surplus to buy.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SECTION 8: CASES ===================== -->
+<div id="cases" class="section">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title-block">
+      <h2>Key Case Takeaways</h2>
+      <div class="section-subtitle">One question from each case guaranteed — Starbucks · Unilever · Blue Apron · Pokémon Go</div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #00704A;">
+    <div class="card-title" style="color:#00704A;">☕ Starbucks Case</div>
+    <p><strong>Core concept:</strong> Customer-focused marketing, CLV thinking, breakeven analysis on customer loyalty investment.</p>
+    <p><strong>The setup:</strong> Starbucks treats its best customers as a long-term investment, not just transactions. The question was: is it worth investing in loyalty programs/promotions to get customers to visit more?</p>
+    <div class="callout callout-green">
+      <strong>Key formulas tested</strong>
+      Simplified CLV = annual contribution × years as customer. Breakeven rate = fixed investment / (change in contribution per customer). You needed to figure out how many more visits or how many customers you need to retain to justify the cost.
+    </div>
+    <div class="callout callout-blue">
+      <strong>The insight</strong>
+      A loyal daily customer is worth DRAMATICALLY more than an occasional customer. When you model it out with CLV, you see why Starbucks invests so much in its app, rewards program, and experience quality — they're buying retention, which directly multiplies CLV. Even a small improvement in retention rate compounds massively.
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #0050B3;">
+    <div class="card-title" style="color:#0050B3;">🧴 Unilever in Brazil Case</div>
+    <p><strong>Core concept:</strong> Entering a new, lower-margin segment without destroying your existing business — the cannibalization problem.</p>
+    <p><strong>The setup:</strong> Unilever has premium products (high margin). They see a huge untapped market — lower-income Brazilian consumers who can't afford premium. Do they launch "Ala," a cheaper brand, and risk cannibalizing their own premium products?</p>
+    <div class="callout callout-gold">
+      <strong>Key formulas tested</strong>
+      BECR = new contribution / old contribution. Actual cannibalization rate = units lost / units gained. If actual < BECR → launch. Also: margin analysis — what's the actual margin on the new product vs. existing?
+    </div>
+    <div class="callout callout-blue">
+      <strong>The insight</strong>
+      Most of Ala's volume should come from either competitors (Procter & Gamble) or first-time buyers who couldn't afford Unilever before — not from premium customers trading down. So the actual cannibalization rate should be LOW. As long as it's below BECR, you're net positive. Also: serving the lower-income segment is more dignified AND strategically smart — you grow your total market.
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #E02020;">
+    <div class="card-title" style="color:#E02020;">🥗 Blue Apron Case</div>
+    <p><strong>Core concept:</strong> CLV by behavioral segment, CLV/CAC ratio, heterogeneity danger, and what "growth" really means.</p>
+    <p><strong>The setup:</strong> Blue Apron was growing its subscriber base fast. Investors were excited. But was it actually a good business? That depends on CLV.</p>
+    <div class="callout callout-red">
+      <strong>Key numbers to remember</strong>
+      Overall CLV (1-segment) = $13.40 (barely positive). High-loyalty CLV = $166.60 (great!). Low-loyalty CLV = −$80.00 (destroying value). WACC = 15%. High-loyalty CLV/CAC = 1.67 > 0.15 ✅. Low-loyalty CLV/CAC = −0.80 < 0.15 ❌.
+    </div>
+    <div class="callout callout-gold">
+      <strong>The insight</strong>
+      Rapid subscriber growth was masking a crisis: 54% of their customers were low-loyalty churners who cost more to acquire than they ever generated. Blue Apron was spending heavily on Facebook ads to acquire customers who tried it once and quit. The lesson: don't optimize for new customer volume. Optimize for high-CLV customer acquisition and retention. Averages lie.
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #FFCC00;">
+    <div class="card-title" style="color:#886600;">🎮 Pokémon Go Case</div>
+    <p><strong>Core concept:</strong> Bass model calibration, explosive diffusion, ACCORD analysis, strategic tensions from viral growth.</p>
+    <p><strong>The setup:</strong> Pokémon Go launched July 2016. It grew faster than any mobile app in history. Then it collapsed almost as fast. What does the Bass model tell us, and what should Niantic have done differently?</p>
+    <div class="callout callout-gold">
+      <strong>Bass model for Pokémon Go</strong>
+      Very HIGH q (imitation/WOM) — everyone saw their friends and strangers playing it, massive social proof. Relatively LOW p (not driven by traditional ads). This creates an extreme spike shape — very fast adoption peak, very fast decline. M (market potential) estimated at 50-100M. This pattern = characteristic of a FAD, not a sustained phenomenon.
+    </div>
+    <div class="callout callout-blue">
+      <strong>ACCORD analysis</strong>
+      HIGH advantage (nothing like it), HIGH compatibility (everyone has a smartphone), LOW complexity (open and walk), HIGH observability (everyone saw it), LOW risk (free), HIGH divisibility (try instantly) → perfect ACCORD scores = explains the insane initial adoption.
+    </div>
+    <div class="callout callout-red">
+      <strong>Where it went wrong — the strategic tensions from explosive growth</strong>
+      Niantic's servers crashed (they didn't anticipate demand). Third-party apps that helped players were shut down to "protect the experience" — but those apps were DRIVING engagement. Killing them killed the community. The product's viral growth created more users than they could support, and the response to that stress undermined the very social dynamics (high q) that made it spread. CLV implications: churn exploded, retention collapsed, the high-q adoption mechanism reversed into high-q abandonment.
+    </div>
+  </div>
+</div>
+
+
+
+<div id="flashcards" class="section">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-title-block">
+      <h2>Flashcards</h2>
+      <div class="section-subtitle">Click the card to flip · Mark known or still learning</div>
+    </div>
+  </div>
+
+  <div class="filter-bar" id="fc-filter">
+    <button class="filter-btn active" onclick="filterCards('all', this)">All Topics</button>
+    <button class="filter-btn" onclick="filterCards('ethics', this)">Ethics & Dignity</button>
+    <button class="filter-btn" onclick="filterCards('framework', this)">5C's / 4P's</button>
+    <button class="filter-btn" onclick="filterCards('stp', this)">STP</button>
+    <button class="filter-btn" onclick="filterCards('journey', this)">Decision Journey</button>
+    <button class="filter-btn" onclick="filterCards('clv', this)">CLV</button>
+    <button class="filter-btn" onclick="filterCards('plc', this)">PLC & Bass</button>
+    <button class="filter-btn" onclick="filterCards('math', this)">Math</button>
+  </div>
+
+  <div class="fc-score-row">
+    <div class="fc-score-pill known"><span class="big" id="fc-known">0</span>Got it ✅</div>
+    <div class="fc-score-pill unknown"><span class="big" id="fc-unknown">0</span>Still learning 📚</div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="fc-progress" style="width:0%"></div>
+  </div>
+
+  <div class="tap-hint">👆 Tap card to reveal answer</div>
+
+  <div class="flashcard-arena">
+    <div class="flashcard-wrapper" onclick="flipCard()">
+      <div class="flashcard-inner" id="fc-inner">
+        <div class="flashcard-face flashcard-front">
+          <div class="flashcard-tag" id="fc-category">ETHICS</div>
+          <div class="flashcard-question" id="fc-question">Loading...</div>
+          <div class="flashcard-hint" id="fc-hint"></div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="flashcard-tag">ANSWER</div>
+          <div class="flashcard-answer" id="fc-answer">...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-controls">
+    <button class="fc-btn dontknow" onclick="markCard(false)" id="btn-dontknow">😵 Still Learning</button>
+    <div class="fc-counter"><span id="fc-cur">1</span>/<span id="fc-total">50</span></div>
+    <button class="fc-btn know" onclick="markCard(true)" id="btn-know">✅ Got It</button>
+  </div>
+
+  <div id="fc-complete" style="display:none;margin-top:24px;">
+    <div class="complete-card">
+      <div class="emoji">🎉</div>
+      <h2>Round Complete!</h2>
+      <p id="fc-complete-text">You reviewed all the cards in this set.</p>
+      <button class="restart-btn" onclick="restartCards()">Restart Deck 🔄</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PRACTICE EXAM SECTION
+════════════════════════════════════════════ -->
+<div id="exam" class="section">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title-block">
+      <h2>Practice Exam</h2>
+      <div class="section-subtitle">30 questions · Mix of MC, T/F, scenario-based · Instant feedback</div>
+    </div>
+  </div>
+
+  <!-- Filter + start -->
+  <div id="exam-setup">
+    <div class="filter-bar" id="exam-filter">
+      <button class="filter-btn active" onclick="filterExam('all', this)">All Topics</button>
+      <button class="filter-btn" onclick="filterExam('ethics', this)">Ethics & Dignity</button>
+      <button class="filter-btn" onclick="filterExam('framework', this)">5C's / 4P's</button>
+      <button class="filter-btn" onclick="filterExam('stp', this)">STP</button>
+      <button class="filter-btn" onclick="filterExam('journey', this)">Decision Journey</button>
+      <button class="filter-btn" onclick="filterExam('clv', this)">CLV</button>
+      <button class="filter-btn" onclick="filterExam('plc', this)">PLC & Bass</button>
+      <button class="filter-btn" onclick="filterExam('math', this)">Math</button>
+    </div>
+    <div style="text-align:center;margin:32px 0;">
+      <button class="submit-btn" style="font-size:17px;padding:16px 48px;" onclick="startExam()">Start Practice Exam →</button>
+      <div style="margin-top:12px;font-size:12px;color:#888;font-family:'DM Mono',monospace;" id="exam-count-label">30 questions selected</div>
+    </div>
+  </div>
+
+  <!-- Active exam -->
+  <div id="exam-active" style="display:none;">
+    <div class="exam-header-bar">
+      <h3 id="exam-title">Practice Exam</h3>
+      <div class="exam-timer" id="exam-timer">00:00</div>
+      <div class="exam-progress-text" id="exam-prog-text">0 / 30 answered</div>
+    </div>
+    <div id="questions-container"></div>
+    <div class="exam-bottom">
+      <div class="answered-count" id="answered-count">0 of 30 answered</div>
+      <button class="submit-btn" id="submit-exam-btn" onclick="submitExam()">Submit Exam</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="results-screen" id="results-screen">
+    <div class="results-hero">
+      <div class="results-label">Your Score</div>
+      <div class="results-grade" id="results-pct">—%</div>
+      <div class="results-score-text" id="results-fraction">0 / 30 correct</div>
+    </div>
+    <div class="results-breakdown">
+      <div class="rb-card correct"><div class="big" id="rb-correct">0</div><p>Correct</p></div>
+      <div class="rb-card wrong"><div class="big" id="rb-wrong">0</div><p>Wrong</p></div>
+      <div class="rb-card total"><div class="big" id="rb-time">0:00</div><p>Time taken</p></div>
+    </div>
+    <div style="text-align:center;margin-bottom:40px;">
+      <button class="retake-btn" onclick="resetExam()">Retake Exam</button>
+      <button class="review-btn" onclick="reviewAnswers()">Review Answers</button>
+    </div>
+    <div id="review-section" style="display:none;"></div>
+  </div>
+</div>
+
+
+</main>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const ids = ['ethics','framework','stp','journey','clv','plc','math','cases','flashcards','exam'];
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach((btn, i) => { if(ids[i] === id) btn.classList.add('active'); });
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (id === 'flashcards' && !window._fcInited) { window._fcInited = true; buildDeck('all'); }
+  if (id === 'exam') {
+    const ef = document.querySelector('#exam-filter .filter-btn');
+    if (ef && !ef.dataset.inited) { ef.dataset.inited=1; filterExam('all', ef); }
+  }
+}
+
+// ════════════════════════════════════════════
+// DATA — FLASHCARDS
+// ════════════════════════════════════════════
+const FLASHCARDS = [
+  // ETHICS
+  { cat: 'ethics', q: 'What are the 3 big ethical questions companies should ask?', a: '1. Is it predatory?\n2. Who has the burden of care?\n3. What are the broader implications of your actions?' },
+  { cat: 'ethics', q: 'What does PESTLE stand for?', a: 'Political, Economic, Social, Technological, Legal, Environmental — it\'s the "Context" C in your 5 C\'s analysis.' },
+  { cat: 'ethics', q: 'Can something be legal but unethical? Give an example.', a: 'YES. Legal ≠ ethical. Example: Puffery ("world\'s best burger"), targeting vulnerable populations with addictive products, dark patterns in apps. The law is a floor, not a ceiling.' },
+  { cat: 'ethics', q: 'What are the 3 pillars of consumer dignity?', a: '1. Representation — do they see themselves?\n2. Agency — do they have meaningful control?\n3. Equity — are they treated fairly?' },
+  { cat: 'ethics', q: 'What is the BUSINESS CASE for marketplace dignity? How does it affect CLV?', a: 'Affirmed dignity → higher satisfaction → higher retention rate (r↑) → higher CLV. Denied dignity → customers leave + negative WOM → retention drops, CLV falls.' },
+  { cat: 'ethics', q: 'What factors can DISRUPT ethical decision-making inside a company?', a: 'Short-term profit pressure, groupthink, siloed decisions, incentive structures rewarding unethical behavior, lack of diverse perspectives, no psychological safety to speak up.' },
+  { cat: 'ethics', q: 'Dignity is defined as being what?', a: 'Being inherently valued and respected by others for who we are as human beings — regardless of how much someone buys or where they sit in your priority list.' },
+
+  // FRAMEWORK
+  { cat: 'framework', q: 'Name all 5 C\'s and what each analyzes.', a: 'Customers (needs), Company (resources/strengths), Competitors (vulnerabilities), Collaborators (common goals/partners), Context (PESTLE environment)' },
+  { cat: 'framework', q: 'Name all 4 P\'s.', a: 'Product, Price, Promotion, Place. These are your TACTICS — decided AFTER your strategic 5C + STP analysis.' },
+  { cat: 'framework', q: 'What is the flow from 5 C\'s to 4 P\'s?', a: '5 C\'s (situation analysis) → STP (strategic choices) → 4 P\'s (tactical execution). You analyze first, choose a target, THEN design how to reach them.' },
+  { cat: 'framework', q: 'What are the 2 principles inside the 5 C\'s diagram?', a: 'Inner circle: Principle of Customer Value (EVC + emotional value for target segment). Outer circle: Principle of Differential Advantage (SWOT vs. competitors).' },
+  { cat: 'framework', q: 'What is the evolution of strategic orientations?', a: 'Production orientation → Sales orientation → Marketing orientation → Customer-centricity (today). Each shift is driven by increasing competition and better technology.' },
+  { cat: 'framework', q: 'Product-focused vs customer-focused: what\'s the key difference in metrics?', a: 'Product-focused = market share (how many units/customers overall). Customer-focused = customer share / share of wallet (more from existing best customers) + CLV.' },
+  { cat: 'framework', q: 'What is EVC and when is it used?', a: 'Economic Value to Customer = Reference Price + Value of Differentiation. It\'s the MAX price you can charge — above EVC no rational customer buys.' },
+
+  // STP
+  { cat: 'stp', q: 'Define segmentation, targeting, and positioning in one sentence each.', a: 'Segmentation = dividing market into groups with similar needs. Targeting = choosing which segment(s) to pursue. Positioning = defining what you want your brand to mean in that target\'s mind.' },
+  { cat: 'stp', q: 'What is the mass-to-1:1 tradeoff in segmentation?', a: 'As you go more targeted (mass → segment → 1:1), EFFECTIVENESS goes UP but COST EFFICIENCY goes DOWN. The goal is to find the optimal balance.' },
+  { cat: 'stp', q: 'What are the 5 characteristics of GOOD segmentation?', a: 'Measurable, Substantial (big enough to matter), Accessible (you can reach them), Differentiable (they respond differently), Actionable (you can actually execute).' },
+  { cat: 'stp', q: 'Why should we question gender-based segmentation?', a: 'It assumes all people of the same gender want the same thing — a profile-based bias. Behavioral segmentation (what people DO) is far more predictive than demographic proxies.' },
+  { cat: 'stp', q: 'What 2 dimensions does the Targeting Matrix use?', a: 'Attractiveness of the segment (size, growth, profitability, need level) vs. Compatibility with your competitive strength (your capabilities, resources, positioning). Best = High/High.' },
+  { cat: 'stp', q: 'What is the danger of targeting multiple segments?', a: 'You risk diluting your positioning — you can\'t be everything to everyone. Confuses customers, spreads resources thin. Usually requires separate sub-brands if done at all.' },
+  { cat: 'stp', q: 'What is the positioning statement formula?', a: '"For [TARGET], [BRAND] is the [CATEGORY] that [KEY BENEFIT/POD] because [REASON TO BELIEVE]."' },
+  { cat: 'stp', q: 'What makes a BAD positioning statement?', a: 'Vague ("high quality for everyone"), no clear competitor context, benefit you can\'t credibly own, targets everyone, doesn\'t match actual product experience.' },
+  { cat: 'stp', q: 'Tactical vs strategic segmentation — what\'s the difference?', a: 'Tactical = who to reach with THIS ad campaign. Strategic = who the entire business is built around. Strategic is much higher stakes — it shapes product, pricing, distribution, everything.' },
+
+  // JOURNEY
+  { cat: 'journey', q: 'What are the 4 phases of McKinsey\'s circular decision journey?', a: '1. Trigger → 2. Initial consideration set → 3. Active evaluation → 4. Moment of purchase + Post-purchase experience. Loyal customers can skip to purchase via the Loyalty Loop.' },
+  { cat: 'journey', q: 'What is a consideration set and why does it matter?', a: 'The small number of brands (typically 3-4) consumers think of right after a trigger. Being IN the set is critical — most brands not in the initial set lose. Awareness investment is about getting into this set.' },
+  { cat: 'journey', q: 'How does WOM change along the decision journey?', a: 'WOM is most powerful during Active Evaluation — people actively seek peer opinions and reviews. It\'s less influential at trigger (mass media matters more) and post-purchase (experience dominates).' },
+  { cat: 'journey', q: 'System 1 vs System 2 — name 3 differences.', a: 'System 1: fast, automatic, emotional, low effort. System 2: slow, deliberate, rational, high effort. S1 = habit/impulse. S2 = research-heavy/high-stakes decisions.' },
+  { cat: 'journey', q: 'What is a System 1/System 2 MISMATCH and why is it bad?', a: 'When your marketing message style doesn\'t match the consumer\'s processing mode. E.g., sending complex feature-heavy copy to someone making an impulse buy (S1). They tune out. Match your tactic to their cognitive state.' },
+  { cat: 'journey', q: 'What was the KEY flaw with the old funnel model?', a: 'It\'s linear and passive (assumes consumers just receive pushes). Ignores how internet enables active research, misses that consideration sets can EXPAND post-trigger, undervalues post-purchase/loyalty loop.' },
+
+  // CLV
+  { cat: 'clv', q: 'What does CLV stand for and define it.', a: 'Customer Lifetime Value = the net present value of all future variable customer profits MINUS the customer acquisition cost (CAC). It\'s how much a customer is truly worth over their entire relationship with you.' },
+  { cat: 'clv', q: 'Write the infinite horizon CLV formula and define each variable.', a: 'CLV = (m × r) / (1 + WACC − r) − CAC\nm = margin per period, r = retention rate, WACC = discount rate, CAC = customer acquisition cost' },
+  { cat: 'clv', q: 'What happens to CLV if retention rate (r) increases?', a: 'CLV goes UP — significantly. r is in both the numerator AND denominator, so it has a compounding effect. Even small retention improvements dramatically increase CLV. This is why loyalty programs are so valuable.' },
+  { cat: 'clv', q: 'Blue Apron: what did segment analysis reveal vs. the 1-segment average?', a: '1-segment CLV = $13.40. High-loyalty (46%) CLV = $166.60. Low-loyalty (54%) CLV = −$80.00. Averaging HIDES that 54% of customers were destroying value. Heterogeneity matters enormously.' },
+  { cat: 'clv', q: 'CLV/CAC vs WACC: what\'s the decision rule?', a: 'If CLV/CAC > WACC → ROI > cost of capital → invest and grow. If CLV/CAC < WACC → you\'re destroying value with every acquisition → do NOT expand.' },
+  { cat: 'clv', q: 'List 4 ways to RAISE CLV.', a: '↑ Higher margin (m) — raise prices or cut variable costs\n↑ Higher retention rate (r) — reduce churn\n↓ Lower CAC — cheaper channels, referrals\n↓ Lower WACC — structural, less in your control' },
+
+  // PLC
+  { cat: 'plc', q: 'Name the 4 stages of the Product Life Cycle and one key characteristic of each.', a: 'Introduction (educate market, limited competition), Growth (sales takeoff, competitors flood in), Maturity (fierce competition, fight on all 4 P\'s), Decline (sales falling, milk/exit strategy).' },
+  { cat: 'plc', q: 'What is "crossing the chasm" and why does it matter?', a: 'The gap between Early Adopters (enthusiasts who tolerate bugs) and the Early Majority (pragmatists who need proof). Most product failures happen here. You must reframe/reposition for mainstream buyers.' },
+  { cat: 'plc', q: 'In the Bass Model, what do p and q represent?', a: 'p = coefficient of INNOVATION (external influence, advertising, adopts independently). q = coefficient of IMITATION (WOM, social proof, adopts because others did). High q = viral S-curve pattern.' },
+  { cat: 'plc', q: 'Pokémon Go: why was q so high and what did that cause?', a: 'High q because adoption spread through social visibility and FOMO — you literally saw everyone playing. This caused explosive growth spike, then equally fast collapse when social enthusiasm faded. Classic fad pattern.' },
+  { cat: 'plc', q: 'What does ACCORD stand for?', a: 'Advantage, Compatibility, Complexity (low = good), Observability, Risk (low = good), Divisibility (trialability). High scores across ACCORD = faster adoption.' },
+  { cat: 'plc', q: 'Skimming vs. Fast Penetration — when do you use each?', a: 'Skimming (high price, low effort) = strong innovation, inelastic early adopters, limited competition, need to recoup R&D fast. Penetration (low price, high effort) = network effects matter, competitive threat, need market share fast.' },
+  { cat: 'plc', q: 'Name the 3 ways to break free of maturity and their examples.', a: 'Breakaway positioning (Swatch — combine categories), Reverse positioning (IKEA/Commerce Bank — strip expected features, add surprises), Stealth positioning (Mac Mini — associate with accepted category).' },
+  { cat: 'plc', q: 'Name the 4 decline strategies.', a: 'Maintain (hold position if you\'re dominant), Niche (retreat to loyal segment), Harvest (milk for cash, cut investment), Exit (sell or discontinue).' },
+
+  // MATH
+  { cat: 'math', q: 'Formula: Unit Contribution / Unit Margin', a: 'Unit Contribution = Unit Price − Unit Variable Cost\nThis is profit per unit BEFORE fixed costs. The building block for ALL other marketing math.' },
+  { cat: 'math', q: 'Formula: Breakeven Volume', a: 'Breakeven Volume = Fixed Cost Investment / Unit Contribution\nHow many units you need to sell to cover a fixed investment.' },
+  { cat: 'math', q: 'Formula: BECR and when to use it', a: 'BECR = New Product Unit Contribution / Old Product Unit Contribution\nUse when launching a cannibalistic new product. If actual cannibalization rate < BECR → safe to launch. If actual > BECR → don\'t launch.' },
+  { cat: 'math', q: 'Formula: Cannibalization Rate', a: 'Cannibalization Rate = Units Lost (old product) / Units Gained (new product)\nMeasures what % of new product sales are stolen from your own existing product vs. from competitors.' },
+  { cat: 'math', q: 'Formula: ROI', a: 'ROI = Incremental Gain / Cost of Investment\nAlso expressed as CLV-to-CAC ratio. Incremental Gain = profit from initiative minus what you would have made without it.' },
+];
+
+// ════════════════════════════════════════════
+// DATA — EXAM QUESTIONS
+// ════════════════════════════════════════════
+const ALL_QUESTIONS = [
+  // ETHICS (6)
+  {
+    cat: 'ethics', type: 'MC',
+    q: 'A company sells high-interest payday loans legally in all 50 states, specifically targeting customers in financial desperation. Which of the following BEST describes this practice?',
+    opts: ['A. Illegal and ethical', 'B. Illegal and unethical', 'C. Legal and ethical', 'D. Legal and unethical'],
+    ans: 3, // D
+    exp: 'Payday loans targeting financially vulnerable people can be perfectly legal — but it\'s predatory because the company profits specifically from the customer\'s weakness. This lands squarely in the "Legal but Unethical" box. Remember: legal ≠ ethical.'
+  },
+  {
+    cat: 'ethics', type: 'MC',
+    q: 'The THREE big ethical questions marketers should ask are:',
+    opts: ['A. Is it profitable? Who is the customer? What is the ROI?', 'B. Is it predatory? Who has the burden of care? What are the broader implications?', 'C. Is it legal? Is it targeted? Is it measurable?', 'D. Who is the competitor? What is the PESTLE? Is it dignified?'],
+    ans: 1, // B
+    exp: 'The three big questions are: Is it predatory? Who has the burden of care? What are the broader implications? These help you evaluate ethics BEYOND just whether something is legal.'
+  },
+  {
+    cat: 'ethics', type: 'MC',
+    q: 'Which of the following is NOT one of the three pillars of consumer dignity?',
+    opts: ['A. Representation', 'B. Transparency', 'C. Agency', 'D. Equity'],
+    ans: 1, // B
+    exp: 'The three pillars are Representation, Agency, and Equity. Transparency is important but is NOT one of the three pillars identified in the Marketplace Dignity Framework.'
+  },
+  {
+    cat: 'ethics', type: 'TF',
+    q: 'TRUE or FALSE: Designing customer experiences that affirm dignity will decrease Customer Lifetime Value parameters because dignity-focused design is costly.',
+    opts: ['A. True', 'B. False'],
+    ans: 1, // False
+    exp: 'FALSE. Dignity-affirming experiences INCREASE CLV. Research shows customers whose dignity is affirmed are happier, more likely to return (↑ retention rate r), and more likely to recommend you (↓ CAC). The business case is clear.'
+  },
+  {
+    cat: 'ethics', type: 'MC',
+    q: 'What does PESTLE analysis represent in the 5 C\'s framework?',
+    opts: ['A. It replaces the Competitors C entirely', 'B. It is the Context C — scanning the external macro-environment', 'C. It is the Company C — assessing internal capabilities', 'D. It is used only for legal compliance checking'],
+    ans: 1, // B
+    exp: 'PESTLE (Political, Economic, Social, Technological, Legal, Environmental) is your Context scan — the outermost ring of the 5 C\'s. It shapes all the other C\'s and should be evaluated before making any strategic decisions.'
+  },
+  {
+    cat: 'ethics', type: 'MC',
+    q: 'Which of the following BEST facilitates ethical decision-making within a company?',
+    opts: ['A. Strong short-term profit incentives', 'B. Siloed decision-making across departments', 'C. A culture where employees can safely raise ethical concerns', 'D. Prioritizing legal compliance over ethical considerations'],
+    ans: 2, // C
+    exp: 'Psychological safety to speak up, clear values from leadership, and accountability structures are the main facilitators of ethical decision-making. Profit pressure, silos, and "legal = ok" thinking are the main disruptors.'
+  },
+
+  // FRAMEWORK (4)
+  {
+    cat: 'framework', type: 'MC',
+    q: 'A company that focuses on growing its market share by selling more units to more customers is best described as having which orientation?',
+    opts: ['A. Customer-centric orientation', 'B. Product-focused orientation', 'C. Collaborative orientation', 'D. Contextual orientation'],
+    ans: 1, // B
+    exp: 'Product-focused marketing = grow market share through volume. Customer-focused = grow customer share/share of wallet from existing high-CLV customers. Market share vs. customer share is the key distinction.'
+  },
+  {
+    cat: 'framework', type: 'MC',
+    q: 'In the marketing planning process, the CORRECT order is:',
+    opts: ['A. 4 P\'s → 5 C\'s → STP', 'B. STP → 5 C\'s → 4 P\'s', 'C. 5 C\'s → STP → 4 P\'s', 'D. 5 C\'s → 4 P\'s → STP'],
+    ans: 2, // C
+    exp: '5 C\'s first (understand the situation), then STP (make strategic choices about who to target and how to position), THEN 4 P\'s (design the tactical mix to execute). Strategy before tactics, always.'
+  },
+  {
+    cat: 'framework', type: 'MC',
+    q: 'The "Principle of Customer Value" in the 5 C\'s framework refers to:',
+    opts: ['A. The company\'s ability to generate profit from customers', 'B. The economic and emotional value your offering provides to a target segment', 'C. How collaborators add value to the supply chain', 'D. The competitive advantages that differentiate your firm'],
+    ans: 1, // B
+    exp: 'The inner circle of the 5 C\'s represents Customer Value — EVC (economic value) plus emotional value for your target segment. The outer circle is Differential Advantage (your SWOT vs. competitors).'
+  },
+  {
+    cat: 'framework', type: 'MC',
+    q: 'Starbucks decides to invest heavily in its mobile app and loyalty program to increase how often existing customers visit. This is an example of:',
+    opts: ['A. Product-focused marketing targeting new customers', 'B. Customer-focused marketing targeting customer share / share of wallet', 'C. Production orientation strategy', 'D. Mass market segmentation'],
+    ans: 1, // B
+    exp: 'Starbucks is trying to get MORE from its EXISTING loyal customers — that\'s growing customer share / share of wallet. Classic customer-centric approach.'
+  },
+
+  // STP (5)
+  {
+    cat: 'stp', type: 'MC',
+    q: 'Nike launches a new line of running shoes marketed "for serious runners" and segments based on weekly mileage and race participation. This is an example of:',
+    opts: ['A. Demographic segmentation', 'B. Geographic segmentation', 'C. Behavioral segmentation', 'D. Psychographic segmentation'],
+    ans: 2, // C
+    exp: 'Weekly mileage and race participation are BEHAVIORS — what people actually do. Behavioral segmentation is based on usage, purchase patterns, and actions, and is typically the most predictive of future behavior.'
+  },
+  {
+    cat: 'stp', type: 'MC',
+    q: 'A segment is large, growing, and profitable, but your company has almost no capabilities or brand recognition in that space. In the targeting matrix, this segment would be:',
+    opts: ['A. Perfect — dominate immediately', 'B. Risky — attractive but you\'d likely be beaten', 'C. Avoid — not worth pursuing', 'D. Harvest — extract value before exiting'],
+    ans: 1, // B
+    exp: 'High attractiveness + low competitive fit = Risky. The segment is appealing but you lack the strength to win. You could get crushed by established competitors. Proceed with extreme caution or build capabilities first.'
+  },
+  {
+    cat: 'stp', type: 'MC',
+    q: 'Which of the following is a major problem with gender-based segmentation?',
+    opts: ['A. Women and men have identical purchase behaviors', 'B. It\'s impossible to measure gender in most markets', 'C. It assumes demographic traits predict behavior, which is often incorrect', 'D. Gender segmentation always leads to cannibalization'],
+    ans: 2, // C
+    exp: 'Gender is a proxy that assumes demographic similarity = behavioral similarity. That\'s the bias. Two women can want completely opposite things from the same product. Behavioral or needs-based segmentation is far more accurate.'
+  },
+  {
+    cat: 'stp', type: 'MC',
+    q: 'Which of the following is the BEST positioning statement for a meal kit service?',
+    opts: [
+      'A. "For everyone who eats, MealKit Co. is the best meal solution available."',
+      'B. "For busy professionals who want restaurant-quality meals at home, ChefBox is the meal kit service that combines chef-designed recipes with pre-measured ingredients delivered weekly."',
+      'C. "MealKit Co. offers great food for great prices to all consumers."',
+      'D. "For anyone who likes to cook, we deliver food to your door."'
+    ],
+    ans: 1, // B
+    exp: 'B is the only one with a specific target (busy professionals), clear frame of reference (meal kit service), a real POD (chef-designed + pre-measured), and implied reason to believe. A, C, D are all vague with no real differentiation.'
+  },
+  {
+    cat: 'stp', type: 'TF',
+    q: 'TRUE or FALSE: As you move from mass marketing to 1-to-1 personalized marketing, your cost-efficiency improves while your marketing effectiveness decreases.',
+    opts: ['A. True', 'B. False'],
+    ans: 1, // False
+    exp: 'FALSE — it\'s the OPPOSITE. As you get more targeted (mass → 1:1), EFFECTIVENESS increases (more relevant to each person) but COST EFFICIENCY decreases (personalization is expensive). The tradeoff is the central tension in segmentation strategy.'
+  },
+
+  // JOURNEY (4)
+  {
+    cat: 'journey', type: 'MC',
+    q: 'A customer buys the same brand of coffee every week without comparing alternatives. This is an example of:',
+    opts: ['A. Active evaluation loop', 'B. The loyalty loop', 'C. The initial consideration set', 'D. System 2 processing'],
+    ans: 1, // B
+    exp: 'The loyalty loop is when satisfied customers bypass the active evaluation stage and go straight from trigger to purchase. It\'s the most valuable state for a brand — automatic repeat purchase.'
+  },
+  {
+    cat: 'journey', type: 'MC',
+    q: 'A college student is scrolling Instagram late at night with her brain fried after studying. She sees an ad for a new snack. What cognitive system is she likely using, and what kind of ad would work best?',
+    opts: [
+      'A. System 2 — a detailed nutritional comparison ad',
+      'B. System 1 — a simple, visual, emotional ad',
+      'C. System 2 — a logical ROI-focused message',
+      'D. System 1 — a long-form explainer video'
+    ],
+    ans: 1, // B
+    exp: 'High cognitive load (brain tired from studying) + low-stakes purchase (snack) = System 1. Fast, emotional, automatic. Best ad: simple visual, strong emotion, minimal text. System 2 ads (comparisons, dense info) would get ignored.'
+  },
+  {
+    cat: 'journey', type: 'MC',
+    q: 'Which of the following is a CRITICAL insight from McKinsey\'s customer journey research that differs from the traditional funnel model?',
+    opts: [
+      'A. Consumers always narrow their consideration set from trigger to purchase',
+      'B. Brands can only be added to the consideration set at the trigger phase',
+      'C. The consideration set can EXPAND during active evaluation, and WOM is most powerful there',
+      'D. Post-purchase experience has no impact on future purchase decisions'
+    ],
+    ans: 2, // C
+    exp: 'The funnel says you only narrow down. McKinsey shows you can ADD brands during active evaluation (you google, someone recommends something). WOM is most influential in this active research phase — not at trigger. Post-purchase is also huge for the loyalty loop.'
+  },
+  {
+    cat: 'journey', type: 'MC',
+    q: 'A luxury car brand runs ads with dense technical specs, precise engineering details, and comparison charts against competitors. A customer sees it while casually watching TV. This is most likely a:',
+    opts: ['A. System 1 tactic perfectly matched to a System 1 moment', 'B. System 2 tactic perfectly matched to a System 2 moment', 'C. System 2 tactic mismatched to a System 1 moment', 'D. System 1 tactic mismatched to a System 2 moment'],
+    ans: 2, // C
+    exp: 'Casual TV watching = System 1 state (low effort, relaxed). Dense technical specs = System 2 message. MISMATCH. The customer doesn\'t have the bandwidth to process it. Better for this moment: emotional brand-building. Save the specs for when they\'re actively researching (System 2 state).'
+  },
+
+  // CLV (4)
+  {
+    cat: 'clv', type: 'MC',
+    q: 'If a company increases its customer retention rate from 80% to 85%, what happens to CLV (all else equal)?',
+    opts: ['A. CLV decreases slightly', 'B. CLV stays approximately the same', 'C. CLV increases significantly', 'D. CLV increases only if margin also increases'],
+    ans: 2, // C
+    exp: 'Retention rate (r) appears in BOTH the numerator and denominator of the CLV formula. Small increases in r have a compounding, outsized effect on CLV. Going from 80% to 85% retention can dramatically increase CLV. This is why retention investments are so high-ROI.'
+  },
+  {
+    cat: 'clv', type: 'MC',
+    q: 'Blue Apron\'s overall 1-segment CLV was $13.40. Its High-Loyalty CLV was $166.60 and Low-Loyalty CLV was −$80.00. What is the most important strategic implication?',
+    opts: [
+      'A. Blue Apron should grow total subscriber count as fast as possible',
+      'B. Blue Apron should stop acquiring customers entirely',
+      'C. Blue Apron should focus acquisition spending on attracting high-loyalty-type customers and reduce spending on low-loyalty acquisition',
+      'D. Blue Apron\'s business is healthy since the average CLV is positive'
+    ],
+    ans: 2, // C
+    exp: 'Averaging hides the real picture. 54% of customers are destroying value (−$80 CLV). The strategic move: target acquisition toward high-loyalty segments and stop wasting CAC on people who churn immediately. Averaging across segments = dangerous strategic blindspot.'
+  },
+  {
+    cat: 'clv', type: 'MC',
+    q: 'If CLV/CAC = 0.80 and WACC = 0.15 (15%), what should the company do?',
+    opts: [
+      'A. Aggressively borrow money to expand customer acquisition',
+      'B. Maintain current growth rate',
+      'C. Reduce or stop investment in new customer acquisition — the ROI is below the cost of capital',
+      'D. Nothing — CLV/CAC only matters if it\'s negative'
+    ],
+    ans: 2, // C
+    exp: 'CLV/CAC = 0.80 means 80% return on customer acquisition. WACC = 15% cost of capital. But wait — 0.80 as a ratio means you\'re getting $0.80 back for every $1 spent on CAC (net CLV is negative). That\'s a bad investment at any cost of capital. Stop acquiring customers at this rate.'
+  },
+  {
+    cat: 'clv', type: 'MC',
+    q: 'Which of the following would NOT directly increase CLV?',
+    opts: ['A. Improving the product to reduce churn', 'B. Launching a referral program to reduce CAC', 'C. Increasing prices for all customers equally', 'D. Adding more product SKUs to the catalogue without targeting high-CLV customers'],
+    ans: 3, // D
+    exp: 'Adding more SKUs without knowing who your high-CLV customers are or targeting them doesn\'t move the CLV needle — it\'s not targeted. The other three directly affect CLV variables: reducing churn (↑r), reducing CAC, and increasing margin (↑m from pricing).'
+  },
+
+  // PLC (4)
+  {
+    cat: 'plc', type: 'MC',
+    q: 'A product is in the MATURITY stage of the PLC. Which combination of strategies is MOST appropriate?',
+    opts: [
+      'A. Educate the market, high R&D investment, seek first-mover advantage',
+      'B. Cost-cutting, niche branding, intense competition on all 4 P\'s, focus on repeat purchases',
+      'C. Aggressive price skimming, low selling effort, build brand identity',
+      'D. Exit the market immediately, harvest all remaining cash'
+    ],
+    ans: 1, // B
+    exp: 'Maturity = fierce competition, experienced buyers, slowing growth. Strategies: cost-cutting, differentiation on minor attributes, niche branding, fighting for market share on all 4 P\'s. That\'s B. Introduction strategies (educate, R&D) and skimming belong in earlier stages.'
+  },
+  {
+    cat: 'plc', type: 'MC',
+    q: 'In the Bass Model, a product with HIGH p (coefficient of innovation) and LOW q (coefficient of imitation) would most likely show what adoption pattern?',
+    opts: [
+      'A. A sharp spike-and-collapse pattern driven by viral social spread',
+      'B. Slow, steady adoption driven by advertising with a gradual peak',
+      'C. Immediate mass adoption from day one',
+      'D. No adoption without a price reduction'
+    ],
+    ans: 1, // B
+    exp: 'High p = people adopt because of advertising/external influence, regardless of what others do. Low q = little social spread. Result: slow, steady adoption curve, gradual peak driven by media not WOM. Think academic journals or expensive industrial equipment, not viral apps.'
+  },
+  {
+    cat: 'plc', type: 'MC',
+    q: 'Pokémon Go had an extremely high q value. This is consistent with which ACCORD factor(s) most directly?',
+    opts: [
+      'A. High Advantage and high Complexity',
+      'B. High Observability and high Divisibility (trialability)',
+      'C. Low Observability and high Risk',
+      'D. Low Compatibility and low Advantage'
+    ],
+    ans: 1, // B
+    exp: 'High Observability (everyone literally saw strangers playing in public — massive social cue) and high Divisibility (free to download, instant try) directly drove Pokémon Go\'s enormous q. Observability creates FOMO. Divisibility removes risk of trying. Both accelerate imitation-driven adoption.'
+  },
+  {
+    cat: 'plc', type: 'MC',
+    q: 'Commerce Bank opened branches on Sundays and had no fees — features unusual in traditional banking. This repositioning strategy stripped away expected banking features while adding surprises. This is an example of:',
+    opts: ['A. Breakaway positioning', 'B. Stealth positioning', 'C. Reverse positioning', 'D. Niche positioning'],
+    ans: 2, // C
+    exp: 'Reverse positioning = strip away features consumers expect from a mature category, add surprising new ones. Commerce Bank removed typical banking extras (complex products) but added Sunday hours and no fees — completely unexpected. IKEA is another example. Swatch is Breakaway.'
+  },
+
+  // MATH (3)
+  {
+    cat: 'math', type: 'MC',
+    q: 'A new product has a unit contribution of $3 and replaces an existing product with a unit contribution of $6. What is the Break-Even Cannibalization Rate (BECR)?',
+    opts: ['A. 2.0 (200%)', 'B. 0.50 (50%)', 'C. 0.33 (33%)', 'D. 0.67 (67%)'],
+    ans: 1, // B
+    exp: 'BECR = New Unit Contribution / Old Unit Contribution = $3 / $6 = 0.50 = 50%. This means: as long as less than 50% of new product sales are stolen from the old product (and the rest come from competitors or new customers), you\'re net positive. Launch the product if actual cannibalization < 50%.'
+  },
+  {
+    cat: 'math', type: 'MC',
+    q: 'A marketing campaign costs $500,000 (fixed cost). Each customer visit generates a $5 unit contribution. How many customer visits are needed to break even?',
+    opts: ['A. 50,000 visits', 'B. 100,000 visits', 'C. 500,000 visits', 'D. 2,500,000 visits'],
+    ans: 1, // B
+    exp: 'Breakeven Volume = Fixed Cost / Unit Contribution = $500,000 / $5 = 100,000 visits. After 100,000 visits, the campaign starts generating profit. A classic breakeven calculation — always fixed cost divided by unit contribution.'
+  },
+  {
+    cat: 'math', type: 'MC',
+    q: 'A product sells for $50. Variable cost per unit is $20. The company invests $300,000 in a fixed marketing campaign. How many units does it need to sell to BREAK EVEN on the campaign?',
+    opts: ['A. 6,000 units', 'B. 10,000 units', 'C. 15,000 units', 'D. 3,000 units'],
+    ans: 1, // B
+    exp: 'Unit Contribution = $50 − $20 = $30. Breakeven = $300,000 / $30 = 10,000 units. You need to sell 10,000 units just to cover the campaign cost. Any sales beyond that contribute to profit.'
+  },
+];
+
+// ════════════════════════════════════════════
+// FLASHCARD STATE
+// ════════════════════════════════════════════
+let fcDeck = [];
+let fcIndex = 0;
+let fcKnown = 0;
+let fcUnknown = 0;
+let fcFlipped = false;
+let fcFilter = 'all';
+
+function buildDeck(filter) {
+  fcFilter = filter;
+  fcDeck = filter === 'all' ? [...FLASHCARDS] : FLASHCARDS.filter(c => c.cat === filter);
+  shuffle(fcDeck);
+  fcIndex = 0; fcKnown = 0; fcUnknown = 0; fcFlipped = false;
+  document.getElementById('fc-complete').style.display = 'none';
+  document.querySelector('.flashcard-arena').style.display = 'block';
+  document.querySelector('.fc-controls').style.display = 'flex';
+  document.querySelector('.tap-hint').style.display = 'block';
+  updateFlashcard();
+  updateFCScore();
+}
+
+function updateFlashcard() {
+  if (fcIndex >= fcDeck.length) {
+    showFCComplete(); return;
+  }
+  const card = fcDeck[fcIndex];
+  document.getElementById('fc-category').textContent = card.cat.toUpperCase().replace('framework','5C\'s / 4P\'s').replace('journey','DECISION JOURNEY').replace('clv','CLV').replace('plc','PLC & BASS').replace('math','MATH').replace('stp','STP').replace('ethics','ETHICS & DIGNITY');
+  document.getElementById('fc-question').textContent = card.q;
+  document.getElementById('fc-answer').textContent = card.a;
+  document.getElementById('fc-cur').textContent = fcIndex + 1;
+  document.getElementById('fc-total').textContent = fcDeck.length;
+  // reset flip
+  document.getElementById('fc-inner').classList.remove('flipped');
+  fcFlipped = false;
+  // progress
+  const pct = (fcIndex / fcDeck.length) * 100;
+  document.getElementById('fc-progress').style.width = pct + '%';
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('fc-inner').classList.toggle('flipped', fcFlipped);
+}
+
+function markCard(knew) {
+  if (!fcFlipped) { flipCard(); return; }
+  if (knew) fcKnown++; else fcUnknown++;
+  updateFCScore();
+  fcIndex++;
+  updateFlashcard();
+}
+
+function updateFCScore() {
+  document.getElementById('fc-known').textContent = fcKnown;
+  document.getElementById('fc-unknown').textContent = fcUnknown;
+}
+
+function showFCComplete() {
+  document.querySelector('.flashcard-arena').style.display = 'none';
+  document.querySelector('.fc-controls').style.display = 'none';
+  document.querySelector('.tap-hint').style.display = 'none';
+  const pct = Math.round((fcKnown / fcDeck.length) * 100);
+  document.getElementById('fc-complete-text').textContent = `You got ${fcKnown} of ${fcDeck.length} correct (${pct}%). ${pct >= 80 ? '🔥 You\'re ready!' : 'Keep grinding — you\'ve got this!'}`;
+  document.getElementById('fc-complete').style.display = 'block';
+  document.getElementById('fc-progress').style.width = '100%';
+}
+
+function restartCards() {
+  buildDeck(fcFilter);
+}
+
+function filterCards(cat, btn) {
+  document.querySelectorAll('#fc-filter .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildDeck(cat);
+}
+
+// ════════════════════════════════════════════
+// EXAM STATE
+// ════════════════════════════════════════════
+let examQuestions = [];
+let examFilter = 'all';
+let examStartTime = null;
+let examTimer = null;
+let examAnswered = {};
+
+function filterExam(cat, btn) {
+  examFilter = cat;
+  document.querySelectorAll('#exam-filter .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const qs = cat === 'all' ? ALL_QUESTIONS : ALL_QUESTIONS.filter(q => q.cat === cat);
+  document.getElementById('exam-count-label').textContent = `${qs.length} question${qs.length !== 1 ? 's' : ''} selected`;
+}
+
+function startExam() {
+  const pool = examFilter === 'all' ? ALL_QUESTIONS : ALL_QUESTIONS.filter(q => q.cat === examFilter);
+  examQuestions = shuffle([...pool]);
+  examAnswered = {};
+  document.getElementById('exam-setup').style.display = 'none';
+  document.getElementById('exam-active').style.display = 'block';
+  document.getElementById('results-screen').classList.remove('show');
+
+  // render
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  examQuestions.forEach((q, i) => {
+    container.appendChild(buildQuestionCard(q, i));
+  });
+
+  document.getElementById('exam-title').textContent = `${examFilter === 'all' ? 'Full' : examFilter.toUpperCase()} Practice Exam`;
+  document.getElementById('exam-prog-text').textContent = `0 / ${examQuestions.length} answered`;
+  document.getElementById('answered-count').textContent = `0 of ${examQuestions.length} answered`;
+
+  // timer
+  examStartTime = Date.now();
+  clearInterval(examTimer);
+  examTimer = setInterval(updateTimer, 1000);
+  updateTimer();
+}
+
+function buildQuestionCard(q, idx) {
+  const div = document.createElement('div');
+  div.className = 'question-card';
+  div.id = `qcard-${idx}`;
+  const tagClass = `tag-${q.cat}`;
+  const catLabel = q.cat.replace('framework','5C\'s/4P\'s').replace('journey','Journey').replace('clv','CLV').replace('plc','PLC & Bass').replace('math','Math').replace('stp','STP').replace('ethics','Ethics').replace('cases','Cases');
+  div.innerHTML = `
+    <div class="question-meta">
+      <span class="question-num">Q${idx + 1} of ${examQuestions.length}</span>
+      <span class="question-tag ${tagClass}">${catLabel}</span>
+      <span class="question-tag" style="background:#f0f0f0;color:#666;">${q.type}</span>
+    </div>
+    <div class="question-text">${q.q}</div>
+    <div class="options" id="opts-${idx}">
+      ${q.opts.map((opt, oi) => `
+        <button class="option-btn" onclick="selectAnswer(${idx}, ${oi})">
+          <span class="option-letter">${opt[0]}</span>
+          <span>${opt.slice(3)}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="explanation" id="exp-${idx}"></div>
+  `;
+  return div;
+}
+
+function selectAnswer(qIdx, optIdx) {
+  if (examAnswered[qIdx] !== undefined) return; // already answered
+  examAnswered[qIdx] = optIdx;
+
+  const q = examQuestions[qIdx];
+  const optBtns = document.querySelectorAll(`#opts-${qIdx} .option-btn`);
+  optBtns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add('correct');
+    else if (i === optIdx && optIdx !== q.ans) btn.classList.add('wrong');
+  });
+
+  const expEl = document.getElementById(`exp-${qIdx}`);
+  expEl.classList.add('show', optIdx === q.ans ? 'right' : 'wrong');
+  expEl.innerHTML = `<strong>${optIdx === q.ans ? '✅ Correct!' : '❌ Incorrect'}</strong>${q.exp}`;
+
+  // update counts
+  const answeredCount = Object.keys(examAnswered).length;
+  document.getElementById('exam-prog-text').textContent = `${answeredCount} / ${examQuestions.length} answered`;
+  document.getElementById('answered-count').textContent = `${answeredCount} of ${examQuestions.length} answered`;
+}
+
+function updateTimer() {
+  const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+  const m = Math.floor(elapsed / 60).toString().padStart(2, '0');
+  const s = (elapsed % 60).toString().padStart(2, '0');
+  document.getElementById('exam-timer').textContent = `${m}:${s}`;
+}
+
+function submitExam() {
+  clearInterval(examTimer);
+  const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+
+  let correct = 0;
+  examQuestions.forEach((q, i) => {
+    if (examAnswered[i] === q.ans) correct++;
+  });
+  const pct = Math.round((correct / examQuestions.length) * 100);
+
+  document.getElementById('exam-active').style.display = 'none';
+  const resultsEl = document.getElementById('results-screen');
+  resultsEl.classList.add('show');
+
+  let grade = pct >= 90 ? '🔥 A' : pct >= 80 ? '✅ B' : pct >= 70 ? '📚 C' : '❌ Needs work';
+  document.getElementById('results-pct').textContent = pct + '%';
+  document.getElementById('results-fraction').textContent = `${correct} / ${examQuestions.length} correct`;
+  document.getElementById('rb-correct').textContent = correct;
+  document.getElementById('rb-wrong').textContent = examQuestions.length - correct;
+  document.getElementById('rb-time').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  document.getElementById('review-section').style.display = 'none';
+}
+
+function reviewAnswers() {
+  const section = document.getElementById('review-section');
+  section.style.display = 'block';
+  section.innerHTML = '<h3 style="font-family:\'Bebas Neue\',sans-serif;font-size:28px;margin-bottom:20px;letter-spacing:1px;">Review All Answers</h3>';
+  examQuestions.forEach((q, i) => {
+    const userAns = examAnswered[i];
+    const correct = userAns === q.ans;
+    const div = document.createElement('div');
+    div.className = 'question-card';
+    div.style.borderLeft = `4px solid ${correct ? 'var(--green)' : 'var(--red)'}`;
+    div.innerHTML = `
+      <div class="question-meta">
+        <span class="question-num">Q${i+1}</span>
+        <span class="question-tag ${correct ? '' : 'tag-ethics'}">${correct ? '✅ Correct' : '❌ Wrong'}</span>
+      </div>
+      <div class="question-text">${q.q}</div>
+      <div style="margin-bottom:8px;">
+        ${userAns !== undefined ? `<div style="font-size:13px;color:${correct?'var(--green)':'var(--red)'};font-weight:600;margin-bottom:4px;">You answered: ${q.opts[userAns]}</div>` : '<div style="font-size:13px;color:#888;">Not answered</div>'}
+        ${!correct ? `<div style="font-size:13px;color:var(--green);font-weight:600;">Correct answer: ${q.opts[q.ans]}</div>` : ''}
+      </div>
+      <div class="explanation show ${correct?'right':'wrong'}"><strong>Explanation</strong>${q.exp}</div>
+    `;
+    section.appendChild(div);
+  });
+  section.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetExam() {
+  document.getElementById('results-screen').classList.remove('show');
+  document.getElementById('exam-setup').style.display = 'block';
+  examAnswered = {};
+}
+
+// ════════════════════════════════════════════
+// UTILITIES
+// ════════════════════════════════════════════
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function showMode(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const nav = document.querySelectorAll('.nav-btn');
+  if (id === 'flashcards') nav[0].classList.add('active');
+  else nav[1].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// init deferred to show() calls
+
+</script>
+</body>
+</html>
